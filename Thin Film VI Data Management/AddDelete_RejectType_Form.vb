@@ -1,0 +1,3 @@
+﻿Public Class AddDelete_RejectType_Form
+
+End Class
