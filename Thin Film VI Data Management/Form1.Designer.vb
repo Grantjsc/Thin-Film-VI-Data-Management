@@ -32,6 +32,7 @@ Partial Class Form1
         Me.DicingToolStripMenuItem = New System.Windows.Forms.ToolStripMenuItem()
         Me.FirstBEVIToolStripMenuItem = New System.Windows.Forms.ToolStripMenuItem()
         Me.AddAssociateNameToolStripMenuItem = New System.Windows.Forms.ToolStripMenuItem()
+        Me.AddDeletePartNumberToolStripMenuItem = New System.Windows.Forms.ToolStripMenuItem()
         Me.Panel1 = New System.Windows.Forms.Panel()
         Me.lblfooter2 = New System.Windows.Forms.Label()
         Me.lblfooter1 = New System.Windows.Forms.Label()
@@ -74,7 +75,7 @@ Partial Class Form1
         '
         'SettingsToolStripMenuItem
         '
-        Me.SettingsToolStripMenuItem.DropDownItems.AddRange(New System.Windows.Forms.ToolStripItem() {Me.AddAssociateToolStripMenuItem, Me.AddAssociateNameToolStripMenuItem})
+        Me.SettingsToolStripMenuItem.DropDownItems.AddRange(New System.Windows.Forms.ToolStripItem() {Me.AddAssociateToolStripMenuItem, Me.AddAssociateNameToolStripMenuItem, Me.AddDeletePartNumberToolStripMenuItem})
         Me.SettingsToolStripMenuItem.Image = CType(resources.GetObject("SettingsToolStripMenuItem.Image"), System.Drawing.Image)
         Me.SettingsToolStripMenuItem.Name = "SettingsToolStripMenuItem"
         Me.SettingsToolStripMenuItem.Size = New System.Drawing.Size(185, 22)
@@ -86,17 +87,18 @@ Partial Class Form1
         Me.AddAssociateToolStripMenuItem.Name = "AddAssociateToolStripMenuItem"
         Me.AddAssociateToolStripMenuItem.Size = New System.Drawing.Size(241, 22)
         Me.AddAssociateToolStripMenuItem.Text = "Add/Delete reject type"
+        Me.AddAssociateToolStripMenuItem.Visible = False
         '
         'DicingToolStripMenuItem
         '
         Me.DicingToolStripMenuItem.Name = "DicingToolStripMenuItem"
-        Me.DicingToolStripMenuItem.Size = New System.Drawing.Size(180, 22)
+        Me.DicingToolStripMenuItem.Size = New System.Drawing.Size(138, 22)
         Me.DicingToolStripMenuItem.Text = "Dicing"
         '
         'FirstBEVIToolStripMenuItem
         '
         Me.FirstBEVIToolStripMenuItem.Name = "FirstBEVIToolStripMenuItem"
-        Me.FirstBEVIToolStripMenuItem.Size = New System.Drawing.Size(180, 22)
+        Me.FirstBEVIToolStripMenuItem.Size = New System.Drawing.Size(138, 22)
         Me.FirstBEVIToolStripMenuItem.Text = "First BE-VI"
         '
         'AddAssociateNameToolStripMenuItem
@@ -104,6 +106,12 @@ Partial Class Form1
         Me.AddAssociateNameToolStripMenuItem.Name = "AddAssociateNameToolStripMenuItem"
         Me.AddAssociateNameToolStripMenuItem.Size = New System.Drawing.Size(241, 22)
         Me.AddAssociateNameToolStripMenuItem.Text = "Add/Delete associate name"
+        '
+        'AddDeletePartNumberToolStripMenuItem
+        '
+        Me.AddDeletePartNumberToolStripMenuItem.Name = "AddDeletePartNumberToolStripMenuItem"
+        Me.AddDeletePartNumberToolStripMenuItem.Size = New System.Drawing.Size(241, 22)
+        Me.AddDeletePartNumberToolStripMenuItem.Text = "Add/Delete part number"
         '
         'Panel1
         '
@@ -125,9 +133,9 @@ Partial Class Form1
         Me.lblfooter2.Location = New System.Drawing.Point(7, 20)
         Me.lblfooter2.Margin = New System.Windows.Forms.Padding(2, 0, 2, 0)
         Me.lblfooter2.Name = "lblfooter2"
-        Me.lblfooter2.Size = New System.Drawing.Size(161, 12)
+        Me.lblfooter2.Size = New System.Drawing.Size(166, 12)
         Me.lblfooter2.TabIndex = 119
-        Me.lblfooter2.Text = "© LF Philipines - TSG 2025 (GCatapang)" & Global.Microsoft.VisualBasic.ChrW(13) & Global.Microsoft.VisualBasic.ChrW(10)
+        Me.lblfooter2.Text = "© LF Philippines - TSG 2025 (GCatapang)" & Global.Microsoft.VisualBasic.ChrW(13) & Global.Microsoft.VisualBasic.ChrW(10)
         '
         'lblfooter1
         '
@@ -150,6 +158,7 @@ Partial Class Form1
         Me.Controls.Add(Me.MasterPanel)
         Me.Controls.Add(Me.MenuStrip1)
         Me.Controls.Add(Me.Panel1)
+        Me.Icon = CType(resources.GetObject("$this.Icon"), System.Drawing.Icon)
         Me.MainMenuStrip = Me.MenuStrip1
         Me.Name = "Form1"
         Me.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen
@@ -175,4 +184,5 @@ Partial Class Form1
     Friend WithEvents AddAssociateNameToolStripMenuItem As ToolStripMenuItem
     Friend WithEvents DicingToolStripMenuItem As ToolStripMenuItem
     Friend WithEvents FirstBEVIToolStripMenuItem As ToolStripMenuItem
+    Friend WithEvents AddDeletePartNumberToolStripMenuItem As ToolStripMenuItem
 End Class

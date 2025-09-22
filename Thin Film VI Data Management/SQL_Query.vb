@@ -17,6 +17,42 @@ Module Query_Module
     End Sub
 
     '========================< FOR Main_FormD2 >==========================
+
+    Sub Get_Partnumber_Suggestion()
+
+        Try
+            Dim MyData As String
+            Dim cmd As New SqlCommand
+            Dim adap As New SqlDataAdapter
+            Dim Data As New DataSet
+
+            ConOpen()
+
+            MyData = "SELECT PartNumber FROM VI_DataManagement_PartNumber_tb"
+            cmd.Connection = Dbconnection
+            cmd.CommandText = MyData
+            adap.SelectCommand = cmd
+
+            adap.Fill(Data)
+
+            Dim column As New AutoCompleteStringCollection
+
+            For i As Integer = 0 To Data.Tables(0).Rows.Count - 1
+                Dim fullName As String = Data.Tables(0).Rows(i)("PartNumber").ToString()
+                column.Add(fullName)
+
+            Next
+
+            Main_FormD2.txtPartNum.AutoCompleteSource = AutoCompleteSource.CustomSource
+            Main_FormD2.txtPartNum.AutoCompleteCustomSource = column
+            Main_FormD2.txtPartNum.AutoCompleteMode = AutoCompleteMode.Suggest
+
+        Catch ex As Exception
+            MsgBox(ex.Message, vbCritical)
+        Finally
+            ConClose()
+        End Try
+    End Sub
     Sub MainFormD2_Table1_Design()
         With Main_FormD2
 
@@ -854,10 +890,10 @@ Module Query_Module
 
             ' Format DataGridView
             For Each column As DataGridViewColumn In AddDelete_Associate_Form.DataGridView1.Columns
-                column.HeaderCell.Style.Font = New Font("MS Reference Sans Serif", 16, FontStyle.Bold)
+                column.HeaderCell.Style.Font = New Font("MS Reference Sans Serif", 12, FontStyle.Bold)
                 column.HeaderCell.Style.Alignment = DataGridViewContentAlignment.MiddleCenter
                 column.DefaultCellStyle.Alignment = DataGridViewContentAlignment.MiddleCenter
-                column.DefaultCellStyle.Font = New Font("MS Reference Sans Serif", 15)
+                column.DefaultCellStyle.Font = New Font("MS Reference Sans Serif", 10)
             Next
 
             AddDelete_Associate_Table_Design()
@@ -906,10 +942,10 @@ Module Query_Module
 
             ' Format DataGridView
             For Each column As DataGridViewColumn In AddDelete_Associate_Form.DataGridView1.Columns
-                column.HeaderCell.Style.Font = New Font("MS Reference Sans Serif", 16, FontStyle.Bold)
+                column.HeaderCell.Style.Font = New Font("MS Reference Sans Serif", 12, FontStyle.Bold)
                 column.HeaderCell.Style.Alignment = DataGridViewContentAlignment.MiddleCenter
                 column.DefaultCellStyle.Alignment = DataGridViewContentAlignment.MiddleCenter
-                column.DefaultCellStyle.Font = New Font("MS Reference Sans Serif", 15)
+                column.DefaultCellStyle.Font = New Font("MS Reference Sans Serif", 10)
             Next
 
             AddDelete_Associate_Table_Design()
@@ -980,5 +1016,999 @@ Module Query_Module
 
     Public RejectType_For_FormLoad As Integer ' 1 = Dicing | 2 = First BE-VI
 
+
+    '========================< FOR AddDelete_PN_Form >==========================
+
+    Sub AddDelete_PN_Table_Design()
+        With AddDelete_PN_Form
+
+            ' Rename column headers
+            .DataGridView1.Columns("ID").Visible = False
+            .DataGridView1.Columns("PartNumber").HeaderText = "List of Part Number"
+
+            .DataGridView1.Columns("DeleteButton").AutoSizeMode = DataGridViewAutoSizeColumnMode.AllCells
+            '.DataGridView1.Columns("Dicing_Rej_Type").DefaultCellStyle.Font = New Font(AddDelete_PN_Form.DataGridView2.Font, FontStyle.Bold)
+            '.DataGridView1.AutoSizeRowsMode = DataGridViewAutoSizeRowsMode.AllCells
+
+            '.DataGridView1.Columns("Dicing_Rej_Type").DefaultCellStyle.WrapMode = DataGridViewTriState.True
+
+            ' Style alternating row colors
+            .DataGridView1.AlternatingRowsDefaultCellStyle.BackColor = Color.FromArgb(223, 228, 234)
+            .DataGridView1.DefaultCellStyle.SelectionBackColor = Color.FromArgb(9, 132, 227)
+            .DataGridView1.DefaultCellStyle.SelectionForeColor = Color.White
+            .DataGridView1.EnableHeadersVisualStyles = False
+            .DataGridView1.ColumnHeadersDefaultCellStyle.BackColor = Color.FromArgb(15, 104, 169)
+
+            For Each col As DataGridViewColumn In AddDelete_PN_Form.DataGridView1.Columns
+                col.SortMode = DataGridViewColumnSortMode.NotSortable
+            Next
+
+        End With
+    End Sub
+
+    Sub Load_ListofPartNumber()
+        Dim command As New SqlCommand("", Dbconnection)
+        Dim table As New DataTable
+
+        ' Open SQL connection
+        ConOpen()
+
+        If Dbconnection.State = ConnectionState.Open Then
+            command.Connection = Dbconnection
+
+
+            command.CommandText = "SELECT * FROM VI_DataManagement_PartNumber_tb ORDER BY ID DESC"
+
+            Dim rdr As SqlDataReader = command.ExecuteReader()
+            table.Load(rdr)
+
+            ' Bind data to DataGridView
+            AddDelete_PN_Form.DataGridView1.DataSource = table
+
+            ' Prevent adding duplicate Edit column
+            If AddDelete_PN_Form.DataGridView1.Columns("DeleteButton") Is Nothing Then
+                Dim deleteColumn As New DataGridViewButtonColumn()
+                deleteColumn.Name = "DeleteButton"
+                deleteColumn.HeaderText = "Delete"
+                deleteColumn.Text = "Delete"
+                deleteColumn.UseColumnTextForButtonValue = True
+                AddDelete_PN_Form.DataGridView1.Columns.Add(deleteColumn)
+            End If
+
+            ' Format DataGridView
+            For Each column As DataGridViewColumn In AddDelete_PN_Form.DataGridView1.Columns
+                column.HeaderCell.Style.Font = New Font("MS Reference Sans Serif", 12, FontStyle.Bold)
+                column.HeaderCell.Style.Alignment = DataGridViewContentAlignment.MiddleCenter
+                column.DefaultCellStyle.Alignment = DataGridViewContentAlignment.MiddleCenter
+                column.DefaultCellStyle.Font = New Font("MS Reference Sans Serif", 10)
+            Next
+
+            AddDelete_PN_Table_Design()
+
+        End If
+
+        ' Close connection
+        ConClose()
+    End Sub
+
+    Sub Load_ListofPartNumber_TextSearch()
+
+        Try
+            Dim Data As New DataTable
+            Dim adap As New SqlDataAdapter
+            Dim query As String
+
+            If String.IsNullOrEmpty(AddDelete_PN_Form.txtSearch.Text) Then
+                query = "SELECT * FROM VI_DataManagement_PartNumber_tb ORBER BY ID DESC"
+            Else
+                query = "SELECT TOP 10 * FROM VI_DataManagement_PartNumber_tb WHERE PartNumber LIKE @Search"
+
+            End If
+
+            adap = New SqlDataAdapter(query, Dbconnection)
+
+            If AddDelete_PN_Form.txtSearch.Text <> "" Then
+                adap.SelectCommand.Parameters.AddWithValue("@Search", "%" & AddDelete_PN_Form.txtSearch.Text & "%")
+            End If
+
+            ConOpen()
+            adap.Fill(Data)
+            ConClose()
+
+            AddDelete_PN_Form.DataGridView1.DataSource = Data
+
+            ' Prevent adding duplicate Edit column
+            If AddDelete_PN_Form.DataGridView1.Columns("DeleteButton") Is Nothing Then
+                Dim deleteColumn As New DataGridViewButtonColumn()
+                deleteColumn.Name = "DeleteButton"
+                deleteColumn.HeaderText = "Delete"
+                deleteColumn.Text = "Delete"
+                deleteColumn.UseColumnTextForButtonValue = True
+                AddDelete_PN_Form.DataGridView1.Columns.Add(deleteColumn)
+            End If
+
+            ' Format DataGridView
+            For Each column As DataGridViewColumn In AddDelete_PN_Form.DataGridView1.Columns
+                column.HeaderCell.Style.Font = New Font("MS Reference Sans Serif", 12, FontStyle.Bold)
+                column.HeaderCell.Style.Alignment = DataGridViewContentAlignment.MiddleCenter
+                column.DefaultCellStyle.Alignment = DataGridViewContentAlignment.MiddleCenter
+                column.DefaultCellStyle.Font = New Font("MS Reference Sans Serif", 10)
+            Next
+
+            'AddDelete_PN_Table_Design()
+
+        Catch ex As Exception
+            'MsgBox(ex.Message, vbCritical)
+        Finally
+            ConClose()
+        End Try
+    End Sub
+
+    Sub AddNew_PartNumber()
+        Dim mycommand As String
+
+        Dim PN As String = AddDelete_PN_Form.txtPN.Text
+        PN = PN.Trim()
+
+        Try
+            ConOpen()
+            mycommand = "INSERT INTO [VI_DataManagement_PartNumber_tb] ([PartNumber]) 
+                                     VALUES (@partnum)"
+            Using command As New SqlCommand(mycommand, Dbconnection)
+                command.Parameters.AddWithValue("@partnum", PN)
+                command.ExecuteNonQuery()
+            End Using
+            ConClose()
+
+            MsgBox("A new part number has been successfully added.", MessageBoxIcon.Information)
+
+            AddDelete_PN_Form.txtPN.Clear()
+
+            Load_ListofPartNumber()
+
+        Catch ex As Exception
+            MsgBox(ex.Message, vbCritical)
+        End Try
+
+
+    End Sub
+
+    Public Delete_ID_for_PN As String
+
+    Sub Delete_PartNumber()
+        Try
+            Dim query As String = "DELETE FROM VI_DataManagement_PartNumber_tb WHERE ID = @id"
+
+            Using command As New SqlCommand(query, Dbconnection)
+                command.Parameters.Add("@id", SqlDbType.Int).Value = Delete_ID_for_PN
+
+                ConOpen()
+                command.ExecuteNonQuery()
+            End Using
+
+            MsgBox("The part number has been deleted successfully.", MsgBoxStyle.Information)
+
+            Load_ListofPartNumber()
+        Catch ex As Exception
+            MsgBox("Error: " & ex.Message, vbCritical)
+
+        Finally
+            ConClose()
+        End Try
+    End Sub
+
+
+    '***********************************< Requreired Design of database data >***********************************
+    '**********************< STARTING HERE >**********************
+
+
+    '========================< FOR Main_FormD2 >==========================
+
+    Sub Add_Data_toHistory()
+
+        Try
+            ConOpen()
+
+            ' Loop 1 → 6 and insert directly
+            For quadNum As Integer = 1 To 6
+                Dim insertSql As String =
+                "INSERT INTO VI_DataManagement_History_tb " &
+                "([DateTime],[AssociateName],[Remarks],[Lot_Num],[Part_Num],[Quad_Num],[Good],[Reject],[Total],[Yield]) " &
+                "VALUES (@DateTime,@name,@remarks,@lotnum,@partnum,@quadnum,@good,@reject,@total,@yield)"
+
+                Using insertCmd As New SqlCommand(insertSql, Dbconnection)
+                    insertCmd.Parameters.AddWithValue("@DateTime", DateTime.Now.ToString("MM/dd/yyyy hh:mm tt"))
+                    insertCmd.Parameters.AddWithValue("@name", Main_FormD2.txtName.Text)
+                    insertCmd.Parameters.AddWithValue("@remarks", Main_FormD2.txtRemarks.Text)
+                    insertCmd.Parameters.AddWithValue("@lotnum", Main_FormD2.txtLotNum.Text)
+                    insertCmd.Parameters.AddWithValue("@partnum", Main_FormD2.txtPartNum.Text)
+
+                    ' This is your 1–6 value
+                    insertCmd.Parameters.AddWithValue("@quadnum", quadNum)
+
+                    ' Use your form values for Good, Reject, Total, Yield
+                    insertCmd.Parameters.AddWithValue("@good", LotOutput)
+                    insertCmd.Parameters.AddWithValue("@reject", OverallTotalReject)
+                    insertCmd.Parameters.AddWithValue("@total", CInt(Main_FormD2.txtQtyInput.Text))
+                    insertCmd.Parameters.AddWithValue("@yield", LotYield)
+
+                    insertCmd.ExecuteNonQuery()
+                End Using
+            Next
+
+        Catch ex As Exception
+            MsgBox(ex.Message, vbCritical)
+        Finally
+            ConClose()
+        End Try
+
+    End Sub
+
+    Sub Update_History_From_Dicing_WithArray()
+
+        Try
+            ConOpen()
+
+            ' 1. Load all HistoryColumnName values from the DicingRej table
+            Dim histCols As New List(Of String)()
+            Dim selectColsSql As String = "SELECT HistoryColumnName FROM VI_DataManagement_DicingRej_tb"
+            Using selCmd As New SqlCommand(selectColsSql, Dbconnection)
+                Using rdr As SqlDataReader = selCmd.ExecuteReader()
+                    While rdr.Read()
+                        histCols.Add(rdr("HistoryColumnName").ToString())
+                    End While
+                End Using
+            End Using
+
+            ' Now histCols holds all column names from HistoryColumnName
+
+            ' 2. Loop through each history column name and each Quad_1..Quad_6
+            For Each histCol As String In histCols
+
+                ' Optional: verify that histCol actually exists in History table
+                ' (can be done once, e.g. by reading INFORMATION_SCHEMA.COLUMNS)
+
+                For quadNum As Integer = 1 To 6
+                    Dim colName As String = "Quad_" & quadNum
+
+                    ' 3. Get the value from DicingRej for this histCol and quadNum
+                    ' We can read it directly:
+                    Dim valSql As String = "SELECT [" & colName & "] FROM VI_DataManagement_DicingRej_tb WHERE HistoryColumnName=@histcol"
+                    Dim quadValue As Object
+                    Using valCmd As New SqlCommand(valSql, Dbconnection)
+                        valCmd.Parameters.AddWithValue("@histcol", histCol)
+                        quadValue = valCmd.ExecuteScalar()
+                    End Using
+                    If quadValue Is DBNull.Value Then quadValue = 0
+
+                    ' 4. Build dynamic UPDATE SQL with column name
+                    Dim updateSql As String =
+                    "UPDATE VI_DataManagement_History_tb " &
+                    "SET [" & histCol & "] = @val " &
+                    "WHERE Quad_Num=@quadnum AND Part_Num=@partnum AND Lot_Num=@lotnum"
+
+                    Using updCmd As New SqlCommand(updateSql, Dbconnection)
+                        updCmd.Parameters.AddWithValue("@val", quadValue)
+                        updCmd.Parameters.AddWithValue("@quadnum", quadNum)
+                        updCmd.Parameters.AddWithValue("@partnum", Main_FormD2.txtPartNum.Text)
+                        updCmd.Parameters.AddWithValue("@lotnum", Main_FormD2.txtLotNum.Text)
+                        updCmd.ExecuteNonQuery()
+                    End Using
+
+                Next
+            Next
+
+        Catch ex As Exception
+            MsgBox("Error: " & ex.Message, vbCritical)
+        Finally
+            ConClose()
+        End Try
+
+    End Sub
+
+    Sub Update_History_From_FirstBE_WithArray()
+
+        Try
+            ConOpen()
+
+            ' 1. Load all HistoryColumnName values from the DicingRej table
+            Dim histCols As New List(Of String)()
+            Dim selectColsSql As String = "SELECT HistoryColumnName FROM VI_DataManagement_FirstBE_Rej_tb"
+            Using selCmd As New SqlCommand(selectColsSql, Dbconnection)
+                Using rdr As SqlDataReader = selCmd.ExecuteReader()
+                    While rdr.Read()
+                        histCols.Add(rdr("HistoryColumnName").ToString())
+                    End While
+                End Using
+            End Using
+
+            ' Now histCols holds all column names from HistoryColumnName
+
+            ' 2. Loop through each history column name and each Quad_1..Quad_6
+            For Each histCol As String In histCols
+
+                ' Optional: verify that histCol actually exists in History table
+                ' (can be done once, e.g. by reading INFORMATION_SCHEMA.COLUMNS)
+
+                For quadNum As Integer = 1 To 6
+                    Dim colName As String = "Quad_" & quadNum
+
+                    ' 3. Get the value from DicingRej for this histCol and quadNum
+                    ' We can read it directly:
+                    Dim valSql As String = "SELECT [" & colName & "] FROM VI_DataManagement_FirstBE_Rej_tb WHERE HistoryColumnName=@histcol"
+                    Dim quadValue As Object
+                    Using valCmd As New SqlCommand(valSql, Dbconnection)
+                        valCmd.Parameters.AddWithValue("@histcol", histCol)
+                        quadValue = valCmd.ExecuteScalar()
+                    End Using
+                    If quadValue Is DBNull.Value Then quadValue = 0
+
+                    ' 4. Build dynamic UPDATE SQL with column name
+                    Dim updateSql As String =
+                    "UPDATE VI_DataManagement_History_tb " &
+                    "SET [" & histCol & "] = @val " &
+                    "WHERE Quad_Num=@quadnum AND Part_Num=@partnum AND Lot_Num=@lotnum"
+
+                    Using updCmd As New SqlCommand(updateSql, Dbconnection)
+                        updCmd.Parameters.AddWithValue("@val", quadValue)
+                        updCmd.Parameters.AddWithValue("@quadnum", quadNum)
+                        updCmd.Parameters.AddWithValue("@partnum", Main_FormD2.txtPartNum.Text)
+                        updCmd.Parameters.AddWithValue("@lotnum", Main_FormD2.txtLotNum.Text)
+                        updCmd.ExecuteNonQuery()
+                    End Using
+
+                Next
+            Next
+
+        Catch ex As Exception
+            MsgBox("Error: " & ex.Message, vbCritical)
+        Finally
+            ConClose()
+        End Try
+
+    End Sub
+
+    Public Sub InsertDicingRejToHistory()
+
+        ' Load all rows from DicingRej table
+        Dim dtDicing As New DataTable()
+        Dim dtHistoryCols As New DataTable()
+
+        Try
+            ConOpen()
+
+            ' 1. Get all data from VI_DataManagement_DicingRej_tb
+            Using cmd As New SqlCommand("SELECT * FROM VI_DataManagement_DicingRej_tb", Dbconnection)
+                Using adap As New SqlDataAdapter(cmd)
+                    adap.Fill(dtDicing)
+                End Using
+            End Using
+
+            ' 2. Get list of history column names from VI_DataManagement_History_tb
+            Using cmd As New SqlCommand("SELECT HistoryColumnName FROM VI_DataManagement_History_tb", Dbconnection)
+                Using adap As New SqlDataAdapter(cmd)
+                    adap.Fill(dtHistoryCols)
+                End Using
+            End Using
+
+            ' 3. For each row in DicingRej, build insert based on HistoryColumnName
+            For Each dr As DataRow In dtDicing.Rows
+
+                For Each histRow As DataRow In dtHistoryCols.Rows
+                    Dim histColName As String = histRow("HistoryColumnName").ToString()
+
+                    ' Check the column exists in dtDicing
+                    If dtDicing.Columns.Contains(histColName) Then
+                        Dim valueToInsert As Object = dr(histColName)
+
+                        ' Insert into history table (assuming your history table has ValueColumn)
+                        Dim insertSql As String =
+                            "INSERT INTO VI_DataManagement_History_tb (HistoryColumnName, ValueColumn) " &
+                            "VALUES (@HistoryColumnName, @ValueColumn)"
+
+                        Using insertCmd As New SqlCommand(insertSql, Dbconnection)
+                            insertCmd.Parameters.AddWithValue("@HistoryColumnName", histColName)
+                            insertCmd.Parameters.AddWithValue("@ValueColumn", valueToInsert)
+                            insertCmd.ExecuteNonQuery()
+                        End Using
+                    End If
+                Next
+            Next
+
+        Catch ex As Exception
+            MessageBox.Show("Error: " & ex.Message)
+        Finally
+            ConClose()
+        End Try
+
+    End Sub
+
+
+
+    '========================< FOR History_Form2 >==========================
+
+    Sub Get_PartnumberCombi_Suggestion_History2()
+
+        Try
+            Dim MyData As String
+            Dim cmd As New SqlCommand
+            Dim adap As New SqlDataAdapter
+            Dim Data As New DataSet
+
+            ConOpen()
+
+            MyData = "SELECT Part_Num, Lot_Num FROM VI_DataManagement_History_tb ORDER BY DateTime DESC"
+            cmd.Connection = Dbconnection
+            cmd.CommandText = MyData
+            adap.SelectCommand = cmd
+
+            adap.Fill(Data)
+
+            Dim column As New AutoCompleteStringCollection
+
+            For i As Integer = 0 To Data.Tables(0).Rows.Count - 1
+                Dim fullName As String = Data.Tables(0).Rows(i)("Part_Num").ToString() & " || " & Data.Tables(0).Rows(i)("Lot_Num").ToString()
+                column.Add(fullName)
+
+            Next
+
+            History_Form2.txtSearch.AutoCompleteSource = AutoCompleteSource.CustomSource
+            History_Form2.txtSearch.AutoCompleteCustomSource = column
+            History_Form2.txtSearch.AutoCompleteMode = AutoCompleteMode.Suggest
+
+        Catch ex As Exception
+            MsgBox(ex.Message, vbCritical)
+        Finally
+            ConClose()
+        End Try
+    End Sub
+
+    Sub History2_TableDesign()
+        With History_Form2
+
+            .DataGridView1.Columns("DateTime").Frozen = True
+            .DataGridView1.Columns("AssociateName").Frozen = True
+            .DataGridView1.Columns("Remarks").Frozen = True
+            .DataGridView1.Columns("Lot_Num").Frozen = True
+            .DataGridView1.Columns("Part_Num").Frozen = True
+            '.DataGridView1.Columns("Good").Frozen = True
+            '.DataGridView1.Columns("Reject").Frozen = True
+            '.DataGridView1.Columns("Total").Frozen = True
+            '.DataGridView1.Columns("Yield").Frozen = True
+
+            ' Rename column headers
+            '.DataGridView1.Columns("ID").Visible = False
+            .DataGridView1.Columns("Quad_Num").Visible = True
+            .DataGridView1.Columns("AssociateName").HeaderText = "Associate Name"
+            .DataGridView1.Columns("Lot_Num").HeaderText = "Lot number"
+            .DataGridView1.Columns("Part_Num").HeaderText = "Part number"
+            .DataGridView1.Columns("Quad_Num").HeaderText = "Quad number"
+
+            'Dicing Rejects
+            .DataGridView1.Columns("Buy_off_Sampkes_Before_Tin_Dip").HeaderText = "Buy off Samples Before Tin Dip"
+            .DataGridView1.Columns("Cross_Section_Sample").HeaderText = "Cross Section Sample"
+            .DataGridView1.Columns("In_Process").HeaderText = "In Process"
+            .DataGridView1.Columns("Damaged_Body").HeaderText = "Damaged Body"
+            .DataGridView1.Columns("Deep_Cut").HeaderText = "Deep Cut"
+            .DataGridView1.Columns("Dicing_Burrs").HeaderText = "Dicing Burrs"
+            .DataGridView1.Columns("Dicing_Fly_Off").HeaderText = "Dicing Fly Off"
+            .DataGridView1.Columns("Floor_Scrap").HeaderText = "Floor Scrap"
+            .DataGridView1.Columns("Hole_on_Cavity").HeaderText = "Hole on Cavity"
+            .DataGridView1.Columns("Offset_Cut").HeaderText = "Offset Cut"
+            .DataGridView1.Columns("Scratch_on_Body").HeaderText = "Scratch on Body"
+            .DataGridView1.Columns("Scratch_on_Terminal").HeaderText = "Scratch on Terminal"
+            .DataGridView1.Columns("Shallow_Cut").HeaderText = "Shallow Cut"
+            .DataGridView1.Columns("Slant_Cut").HeaderText = "Slant Cut"
+            .DataGridView1.Columns("Thin_Side").HeaderText = "Thin Side"
+
+            'First BE-VI Rejects
+            .DataGridView1.Columns("Castellation_Seep").HeaderText = "Castellation Seep"
+            .DataGridView1.Columns("Chemical_Seep").HeaderText = "Chemical Seep"
+            .DataGridView1.Columns("Contamination_on_Body_and_Marking").HeaderText = "Contamination on Body and Marking"
+            .DataGridView1.Columns("Contamination_on_Epoxy").HeaderText = "Contamination on Epoxy"
+            .DataGridView1.Columns("Contamination_on_Terminal").HeaderText = "Contamination on Terminal"
+            .DataGridView1.Columns("Delamination").HeaderText = "Delamination"
+            .DataGridView1.Columns("Epoxy_Burrs").HeaderText = "Epoxy Burrs"
+            .DataGridView1.Columns("Excess_Plating").HeaderText = "Excess Plating"
+            .DataGridView1.Columns("Icicles").HeaderText = "Icicles"
+            .DataGridView1.Columns("No_Wire").HeaderText = "No Wire"
+            .DataGridView1.Columns("Off_Centered_Terminal").HeaderText = "Off Centered Terminal"
+            .DataGridView1.Columns("Offset_Layer").HeaderText = "Offset Layer"
+            .DataGridView1.Columns("Offset_Wire").HeaderText = "Offset Wire"
+            .DataGridView1.Columns("Plating_Peel_Off").HeaderText = "Plating Peel Off"
+            .DataGridView1.Columns("Plating_Voids").HeaderText = "Plating Voids"
+            .DataGridView1.Columns("Poor_Marking").HeaderText = "Poor Marking"
+            .DataGridView1.Columns("Poor_Plating").HeaderText = "Poor Plating"
+            .DataGridView1.Columns("Rough_Plating").HeaderText = "Rough Plating"
+            .DataGridView1.Columns("Squeeze_Out").HeaderText = "Squeeze Out"
+            .DataGridView1.Columns("Twin_Fuse").HeaderText = "Twin Fuse"
+            .DataGridView1.Columns("Unbalanced_Terminal").HeaderText = "Unbalanced Terminal"
+            .DataGridView1.Columns("Under_Etched").HeaderText = "Under Etched"
+            .DataGridView1.Columns("Wire_Burrs").HeaderText = "Wire Burrs"
+            .DataGridView1.Columns("Others").HeaderText = "Others"
+
+
+            '.DataGridView1.Columns("RejectType").AutoSizeMode = DataGridViewAutoSizeColumnMode.AllCells
+            '.DataGridView1.Columns("RejectType").DefaultCellStyle.Font = New Font(History_Form.DataGridView2.Font, FontStyle.Bold)
+            .DataGridView1.AutoSizeRowsMode = DataGridViewAutoSizeRowsMode.AllCells
+            .DataGridView1.AutoSizeColumnsMode = DataGridViewAutoSizeColumnMode.AllCells
+
+            .DataGridView1.Columns("Buy_off_Sampkes_Before_Tin_Dip").DefaultCellStyle.WrapMode = DataGridViewTriState.True
+            .DataGridView1.Columns("Cross_Section_Sample").DefaultCellStyle.WrapMode = DataGridViewTriState.True
+            .DataGridView1.Columns("Contamination_on_Body_and_Marking").DefaultCellStyle.WrapMode = DataGridViewTriState.True
+
+            '' Style alternating row colors
+            '.DataGridView1.AlternatingRowsDefaultCellStyle.BackColor = Color.FromArgb(223, 228, 234)
+            '.DataGridView1.DefaultCellStyle.SelectionBackColor = Color.FromArgb(9, 132, 227)
+            '.DataGridView1.DefaultCellStyle.SelectionForeColor = Color.White
+            '.DataGridView1.EnableHeadersVisualStyles = False
+            '.DataGridView1.ColumnHeadersDefaultCellStyle.BackColor = Color.FromArgb(15, 104, 169)
+
+            For Each col As DataGridViewColumn In History_Form2.DataGridView1.Columns
+                col.SortMode = DataGridViewColumnSortMode.NotSortable
+            Next
+
+        End With
+    End Sub
+
+    Sub Show_Data_ByDate()
+        Dim command As New SqlCommand("", Dbconnection)
+        Dim table As New DataTable
+
+        ' Open SQL connection
+        ConOpen()
+
+        If Dbconnection.State = ConnectionState.Open Then
+            command.Connection = Dbconnection
+
+            command.CommandText = "SELECT 
+                                        DateTime,
+                                        AssociateName,
+                                        Remarks, 
+                                        Lot_Num, 
+                                        Part_Num, 
+                                        Quad_Num, 
+                                        Good, 
+                                        Reject, 
+                                        Total, 
+                                        Yield, 
+                                        FORMAT(Buy_off_Sampkes_Before_Tin_Dip, 'N0') AS Buy_off_Sampkes_Before_Tin_Dip,
+                                        FORMAT(Cross_Section_Sample, 'N0') AS Cross_Section_Sample,
+                                        FORMAT(In_Process, 'N0') AS In_Process,
+                                        FORMAT(Chipping, 'N0') AS Chipping,
+                                        FORMAT(Damaged_Body, 'N0') AS Damaged_Body,
+                                        FORMAT(Deep_Cut, 'N0') AS Deep_Cut,
+                                        FORMAT(Dicing_Burrs, 'N0') AS Dicing_Burrs,
+                                        FORMAT(Dicing_Fly_Off, 'N0') AS Dicing_Fly_Off,
+                                        FORMAT(Floor_Scrap, 'N0') AS Floor_Scrap,
+                                        FORMAT(Hole_on_Cavity, 'N0') AS Hole_on_Cavity,
+                                        FORMAT(Offset_Cut, 'N0') AS Offset_Cut,
+                                        FORMAT(Scratch_on_Body, 'N0') AS Scratch_on_Body,
+                                        FORMAT(Scratch_on_Terminal, 'N0') AS Scratch_on_Terminal,
+                                        FORMAT(Shallow_Cut, 'N0') AS Shallow_Cut,
+                                        FORMAT(Slant_Cut, 'N0') AS Slant_Cut,
+                                        FORMAT(Thin_Side, 'N0') AS Thin_Side,
+                                        FORMAT(Castellation_Seep, 'N0') AS Castellation_Seep,
+                                        FORMAT(Chemical_Seep, 'N0') AS Chemical_Seep,
+                                        FORMAT(Contamination_on_Body_and_Marking, 'N0') AS Contamination_on_Body_and_Marking,
+                                        FORMAT(Contamination_on_Epoxy, 'N0') AS Contamination_on_Epoxy,
+                                        FORMAT(Contamination_on_Terminal, 'N0') AS Contamination_on_Terminal,
+                                        FORMAT(Delamination, 'N0') AS Delamination,
+                                        FORMAT(Epoxy_Burrs, 'N0') AS Epoxy_Burrs,
+                                        FORMAT(Excess_Plating, 'N0') AS Excess_Plating,
+                                        FORMAT(Icicles, 'N0') AS Icicles,
+                                        FORMAT(No_Wire, 'N0') AS No_Wire,
+                                        FORMAT(Off_Centered_Terminal, 'N0') AS Off_Centered_Terminal,
+                                        FORMAT(Offset_Layer, 'N0') AS Offset_Layer,
+                                        FORMAT(Offset_Wire, 'N0') AS Offset_Wire,
+                                        FORMAT(Plating_Peel_Off, 'N0') AS Plating_Peel_Off,
+                                        FORMAT(Plating_Voids, 'N0') AS Plating_Voids,
+                                        FORMAT(Poor_Marking, 'N0') AS Poor_Marking,
+                                        FORMAT(Poor_Plating, 'N0') AS Poor_Plating,
+                                        FORMAT(Rough_Plating, 'N0') AS Rough_Plating,
+                                        FORMAT(Squeeze_Out, 'N0') AS Squeeze_Out,
+                                        FORMAT(Twin_Fuse, 'N0') AS Twin_Fuse,
+                                        FORMAT(Unbalanced_Terminal, 'N0') AS Unbalanced_Terminal,
+                                        FORMAT(Under_Etched, 'N0') AS Under_Etched,
+                                        FORMAT(Wire_Burrs, 'N0') AS Wire_Burrs,
+                                        FORMAT(Others, 'N0') AS Others
+                                   FROM VI_DataManagement_History_tb WHERE DateTime BETWEEN @StartDate AND @EndDate 
+                                   ORDER BY DateTime DESC"
+
+            Dim startDate As DateTime = History_Form2.dtpStartDate.Value.Date
+            Dim endDate As DateTime = History_Form2.dtpEndDate.Value.Date.AddDays(1)
+            command.Parameters.AddWithValue("@StartDate", startDate)
+            command.Parameters.AddWithValue("@EndDate", endDate)
+
+
+            Dim rdr As SqlDataReader = command.ExecuteReader()
+            table.Load(rdr)
+
+            ' Bind data to DataGridView
+            History_Form2.DataGridView1.DataSource = table
+
+            ' Format DataGridView
+            For Each column As DataGridViewColumn In History_Form2.DataGridView1.Columns
+                column.HeaderCell.Style.Font = New Font("MS Reference Sans Serif", 12, FontStyle.Bold)
+                column.HeaderCell.Style.Alignment = DataGridViewContentAlignment.MiddleCenter
+                column.DefaultCellStyle.Alignment = DataGridViewContentAlignment.MiddleCenter
+                column.DefaultCellStyle.Font = New Font("MS Reference Sans Serif", 10)
+            Next
+
+            History2_TableDesign()
+
+        End If
+
+        ' Close connection
+        ConClose()
+    End Sub
+
+    Sub GetHistory2()
+
+        Dim command As New SqlCommand("", Dbconnection)
+        Dim table As New DataTable
+
+        ' Open SQL connection
+        ConOpen()
+
+        If Dbconnection.State = ConnectionState.Open Then
+            command.Connection = Dbconnection
+
+            command.CommandText = "SELECT 
+                                        DateTime,
+                                        AssociateName,
+                                        Remarks, 
+                                        Lot_Num, 
+                                        Part_Num, 
+                                        Quad_Num, 
+                                        Good, 
+                                        Reject, 
+                                        Total, 
+                                        Yield, 
+                                        FORMAT(Buy_off_Sampkes_Before_Tin_Dip, 'N0') AS Buy_off_Sampkes_Before_Tin_Dip,
+                                        FORMAT(Cross_Section_Sample, 'N0') AS Cross_Section_Sample,
+                                        FORMAT(In_Process, 'N0') AS In_Process,
+                                        FORMAT(Chipping, 'N0') AS Chipping,
+                                        FORMAT(Damaged_Body, 'N0') AS Damaged_Body,
+                                        FORMAT(Deep_Cut, 'N0') AS Deep_Cut,
+                                        FORMAT(Dicing_Burrs, 'N0') AS Dicing_Burrs,
+                                        FORMAT(Dicing_Fly_Off, 'N0') AS Dicing_Fly_Off,
+                                        FORMAT(Floor_Scrap, 'N0') AS Floor_Scrap,
+                                        FORMAT(Hole_on_Cavity, 'N0') AS Hole_on_Cavity,
+                                        FORMAT(Offset_Cut, 'N0') AS Offset_Cut,
+                                        FORMAT(Scratch_on_Body, 'N0') AS Scratch_on_Body,
+                                        FORMAT(Scratch_on_Terminal, 'N0') AS Scratch_on_Terminal,
+                                        FORMAT(Shallow_Cut, 'N0') AS Shallow_Cut,
+                                        FORMAT(Slant_Cut, 'N0') AS Slant_Cut,
+                                        FORMAT(Thin_Side, 'N0') AS Thin_Side,
+                                        FORMAT(Castellation_Seep, 'N0') AS Castellation_Seep,
+                                        FORMAT(Chemical_Seep, 'N0') AS Chemical_Seep,
+                                        FORMAT(Contamination_on_Body_and_Marking, 'N0') AS Contamination_on_Body_and_Marking,
+                                        FORMAT(Contamination_on_Epoxy, 'N0') AS Contamination_on_Epoxy,
+                                        FORMAT(Contamination_on_Terminal, 'N0') AS Contamination_on_Terminal,
+                                        FORMAT(Delamination, 'N0') AS Delamination,
+                                        FORMAT(Epoxy_Burrs, 'N0') AS Epoxy_Burrs,
+                                        FORMAT(Excess_Plating, 'N0') AS Excess_Plating,
+                                        FORMAT(Icicles, 'N0') AS Icicles,
+                                        FORMAT(No_Wire, 'N0') AS No_Wire,
+                                        FORMAT(Off_Centered_Terminal, 'N0') AS Off_Centered_Terminal,
+                                        FORMAT(Offset_Layer, 'N0') AS Offset_Layer,
+                                        FORMAT(Offset_Wire, 'N0') AS Offset_Wire,
+                                        FORMAT(Plating_Peel_Off, 'N0') AS Plating_Peel_Off,
+                                        FORMAT(Plating_Voids, 'N0') AS Plating_Voids,
+                                        FORMAT(Poor_Marking, 'N0') AS Poor_Marking,
+                                        FORMAT(Poor_Plating, 'N0') AS Poor_Plating,
+                                        FORMAT(Rough_Plating, 'N0') AS Rough_Plating,
+                                        FORMAT(Squeeze_Out, 'N0') AS Squeeze_Out,
+                                        FORMAT(Twin_Fuse, 'N0') AS Twin_Fuse,
+                                        FORMAT(Unbalanced_Terminal, 'N0') AS Unbalanced_Terminal,
+                                        FORMAT(Under_Etched, 'N0') AS Under_Etched,
+                                        FORMAT(Wire_Burrs, 'N0') AS Wire_Burrs,
+                                        FORMAT(Others, 'N0') AS Others
+                                   FROM VI_DataManagement_History_tb WHERE Part_Num = @part AND Lot_Num = @lot ORDER BY DateTime DESC"
+
+            command.Parameters.AddWithValue("@part", History_PartNum)
+            command.Parameters.AddWithValue("@lot", History_LotNum)
+
+
+            Dim rdr As SqlDataReader = command.ExecuteReader()
+            table.Load(rdr)
+
+            ' Bind data to DataGridView
+            History_Form2.DataGridView1.DataSource = table
+
+            ' Format DataGridView
+            For Each column As DataGridViewColumn In History_Form2.DataGridView1.Columns
+                column.HeaderCell.Style.Font = New Font("MS Reference Sans Serif", 12, FontStyle.Bold)
+                column.HeaderCell.Style.Alignment = DataGridViewContentAlignment.MiddleCenter
+                column.DefaultCellStyle.Alignment = DataGridViewContentAlignment.MiddleCenter
+                column.DefaultCellStyle.Font = New Font("MS Reference Sans Serif", 10)
+            Next
+
+            History2_TableDesign()
+
+        End If
+
+        ' Close connection
+        ConClose()
+    End Sub
+
+    '====< SUM ALL Quads >====
+
+    Public SUM_Button As Integer ' 1 = SUM | 2 = Per-Quad
+
+    Sub History2_TableDesign_ByDate_SUM()
+        With History_Form2
+
+            .DataGridView1.Columns("DateTime").Frozen = True
+            .DataGridView1.Columns("AssociateName").Frozen = True
+            .DataGridView1.Columns("Remarks").Frozen = True
+            .DataGridView1.Columns("Lot_Num").Frozen = True
+            .DataGridView1.Columns("Part_Num").Frozen = True
+            '.DataGridView1.Columns("Good").Frozen = True
+            '.DataGridView1.Columns("Reject").Frozen = True
+            '.DataGridView1.Columns("Total").Frozen = True
+            '.DataGridView1.Columns("Yield").Frozen = True
+
+            ' Rename column headers
+            '.DataGridView1.Columns("ID").Visible = False
+            .DataGridView1.Columns("Quad_Num").Visible = False
+            .DataGridView1.Columns("AssociateName").HeaderText = "Associate Name"
+            .DataGridView1.Columns("Lot_Num").HeaderText = "Lot number"
+            .DataGridView1.Columns("Part_Num").HeaderText = "Part number"
+
+            'Dicing Rejects
+            .DataGridView1.Columns("Buy_off_Sampkes_Before_Tin_Dip").HeaderText = "Buy off Samples Before Tin Dip"
+            .DataGridView1.Columns("Cross_Section_Sample").HeaderText = "Cross Section Sample"
+            .DataGridView1.Columns("In_Process").HeaderText = "In Process"
+            .DataGridView1.Columns("Damaged_Body").HeaderText = "Damaged Body"
+            .DataGridView1.Columns("Deep_Cut").HeaderText = "Deep Cut"
+            .DataGridView1.Columns("Dicing_Burrs").HeaderText = "Dicing Burrs"
+            .DataGridView1.Columns("Dicing_Fly_Off").HeaderText = "Dicing Fly Off"
+            .DataGridView1.Columns("Floor_Scrap").HeaderText = "Floor Scrap"
+            .DataGridView1.Columns("Hole_on_Cavity").HeaderText = "Hole on Cavity"
+            .DataGridView1.Columns("Offset_Cut").HeaderText = "Offset Cut"
+            .DataGridView1.Columns("Scratch_on_Body").HeaderText = "Scratch on Body"
+            .DataGridView1.Columns("Scratch_on_Terminal").HeaderText = "Scratch on Terminal"
+            .DataGridView1.Columns("Shallow_Cut").HeaderText = "Shallow Cut"
+            .DataGridView1.Columns("Slant_Cut").HeaderText = "Slant Cut"
+            .DataGridView1.Columns("Thin_Side").HeaderText = "Thin Side"
+
+            'First BE-VI Rejects
+            .DataGridView1.Columns("Castellation_Seep").HeaderText = "Castellation Seep"
+            .DataGridView1.Columns("Chemical_Seep").HeaderText = "Chemical Seep"
+            .DataGridView1.Columns("Contamination_on_Body_and_Marking").HeaderText = "Contamination on Body and Marking"
+            .DataGridView1.Columns("Contamination_on_Epoxy").HeaderText = "Contamination on Epoxy"
+            .DataGridView1.Columns("Contamination_on_Terminal").HeaderText = "Contamination on Terminal"
+            .DataGridView1.Columns("Delamination").HeaderText = "Delamination"
+            .DataGridView1.Columns("Epoxy_Burrs").HeaderText = "Epoxy Burrs"
+            .DataGridView1.Columns("Excess_Plating").HeaderText = "Excess Plating"
+            .DataGridView1.Columns("Icicles").HeaderText = "Icicles"
+            .DataGridView1.Columns("No_Wire").HeaderText = "No Wire"
+            .DataGridView1.Columns("Off_Centered_Terminal").HeaderText = "Off Centered Terminal"
+            .DataGridView1.Columns("Offset_Layer").HeaderText = "Offset Layer"
+            .DataGridView1.Columns("Offset_Wire").HeaderText = "Offset Wire"
+            .DataGridView1.Columns("Plating_Peel_Off").HeaderText = "Plating Peel Off"
+            .DataGridView1.Columns("Plating_Voids").HeaderText = "Plating Voids"
+            .DataGridView1.Columns("Poor_Marking").HeaderText = "Poor Marking"
+            .DataGridView1.Columns("Poor_Plating").HeaderText = "Poor Plating"
+            .DataGridView1.Columns("Rough_Plating").HeaderText = "Rough Plating"
+            .DataGridView1.Columns("Squeeze_Out").HeaderText = "Squeeze Out"
+            .DataGridView1.Columns("Twin_Fuse").HeaderText = "Twin Fuse"
+            .DataGridView1.Columns("Unbalanced_Terminal").HeaderText = "Unbalanced Terminal"
+            .DataGridView1.Columns("Under_Etched").HeaderText = "Under Etched"
+            .DataGridView1.Columns("Wire_Burrs").HeaderText = "Wire Burrs"
+            .DataGridView1.Columns("Others").HeaderText = "Others"
+
+
+            '.DataGridView1.Columns("RejectType").AutoSizeMode = DataGridViewAutoSizeColumnMode.AllCells
+            '.DataGridView1.Columns("RejectType").DefaultCellStyle.Font = New Font(History_Form.DataGridView2.Font, FontStyle.Bold)
+            .DataGridView1.AutoSizeRowsMode = DataGridViewAutoSizeRowsMode.AllCells
+            .DataGridView1.AutoSizeColumnsMode = DataGridViewAutoSizeColumnMode.AllCells
+
+            .DataGridView1.Columns("Buy_off_Sampkes_Before_Tin_Dip").DefaultCellStyle.WrapMode = DataGridViewTriState.True
+            .DataGridView1.Columns("Cross_Section_Sample").DefaultCellStyle.WrapMode = DataGridViewTriState.True
+            .DataGridView1.Columns("Contamination_on_Body_and_Marking").DefaultCellStyle.WrapMode = DataGridViewTriState.True
+
+            '' Style alternating row colors
+            '.DataGridView1.AlternatingRowsDefaultCellStyle.BackColor = Color.FromArgb(223, 228, 234)
+            '.DataGridView1.DefaultCellStyle.SelectionBackColor = Color.FromArgb(9, 132, 227)
+            '.DataGridView1.DefaultCellStyle.SelectionForeColor = Color.White
+            '.DataGridView1.EnableHeadersVisualStyles = False
+            '.DataGridView1.ColumnHeadersDefaultCellStyle.BackColor = Color.FromArgb(15, 104, 169)
+
+            For Each col As DataGridViewColumn In History_Form2.DataGridView1.Columns
+                col.SortMode = DataGridViewColumnSortMode.NotSortable
+            Next
+
+        End With
+    End Sub
+    Sub Show_Data_ByDate_SUM()
+        Dim command As New SqlCommand("", Dbconnection)
+        Dim table As New DataTable
+
+        ' Open SQL connection
+        ConOpen()
+
+        If Dbconnection.State = ConnectionState.Open Then
+            command.Connection = Dbconnection
+
+            command.CommandText = "SELECT 
+                                       DateTime,
+                                        AssociateName,
+                                        Remarks, 
+                                        Lot_Num, 
+                                        Part_Num, 
+                                        FORMAT(SUM(Quad_Num), 'N0') AS Quad_Num,
+                                        Good, 
+                                        Reject, 
+                                        Total, 
+                                        Yield, 
+                                        FORMAT(SUM(Buy_off_Sampkes_Before_Tin_Dip), 'N0') AS Buy_off_Sampkes_Before_Tin_Dip,
+                                        FORMAT(SUM(Cross_Section_Sample), 'N0') AS Cross_Section_Sample,
+                                        FORMAT(SUM(In_Process), 'N0') AS In_Process,
+                                        FORMAT(SUM(Chipping), 'N0') AS Chipping,
+                                        FORMAT(SUM(Damaged_Body), 'N0') AS Damaged_Body,
+                                        FORMAT(SUM(Deep_Cut), 'N0') AS Deep_Cut,
+                                        FORMAT(SUM(Dicing_Burrs), 'N0') AS Dicing_Burrs,
+                                        FORMAT(SUM(Dicing_Fly_Off), 'N0') AS Dicing_Fly_Off,
+                                        FORMAT(SUM(Floor_Scrap), 'N0') AS Floor_Scrap,
+                                        FORMAT(SUM(Hole_on_Cavity), 'N0') AS Hole_on_Cavity,
+                                        FORMAT(SUM(Offset_Cut), 'N0') AS Offset_Cut,
+                                        FORMAT(SUM(Scratch_on_Body), 'N0') AS Scratch_on_Body,
+                                        FORMAT(SUM(Scratch_on_Terminal), 'N0') AS Scratch_on_Terminal,
+                                        FORMAT(SUM(Shallow_Cut), 'N0') AS Shallow_Cut,
+                                        FORMAT(SUM(Slant_Cut), 'N0') AS Slant_Cut,
+                                        FORMAT(SUM(Thin_Side), 'N0') AS Thin_Side,
+                                        FORMAT(SUM(Castellation_Seep), 'N0') AS Castellation_Seep,
+                                        FORMAT(SUM(Chemical_Seep), 'N0') AS Chemical_Seep,
+                                        FORMAT(SUM(Contamination_on_Body_and_Marking), 'N0') AS Contamination_on_Body_and_Marking,
+                                        FORMAT(SUM(Contamination_on_Epoxy), 'N0') AS Contamination_on_Epoxy,
+                                        FORMAT(SUM(Contamination_on_Terminal), 'N0') AS Contamination_on_Terminal,
+                                        FORMAT(SUM(Delamination), 'N0') AS Delamination,
+                                        FORMAT(SUM(Epoxy_Burrs), 'N0') AS Epoxy_Burrs,
+                                        FORMAT(SUM(Excess_Plating), 'N0') AS Excess_Plating,
+                                        FORMAT(SUM(Icicles), 'N0') AS Icicles,
+                                        FORMAT(SUM(No_Wire), 'N0') AS No_Wire,
+                                        FORMAT(SUM(Off_Centered_Terminal), 'N0') AS Off_Centered_Terminal,
+                                        FORMAT(SUM(Offset_Layer), 'N0') AS Offset_Layer,
+                                        FORMAT(SUM(Offset_Wire), 'N0') AS Offset_Wire,
+                                        FORMAT(SUM(Plating_Peel_Off), 'N0') AS Plating_Peel_Off,
+                                        FORMAT(SUM(Plating_Voids), 'N0') AS Plating_Voids,
+                                        FORMAT(SUM(Poor_Marking), 'N0') AS Poor_Marking,
+                                        FORMAT(SUM(Poor_Plating), 'N0') AS Poor_Plating,
+                                        FORMAT(SUM(Rough_Plating), 'N0') AS Rough_Plating,
+                                        FORMAT(SUM(Squeeze_Out), 'N0') AS Squeeze_Out,
+                                        FORMAT(SUM(Twin_Fuse), 'N0') AS Twin_Fuse,
+                                        FORMAT(SUM(Unbalanced_Terminal), 'N0') AS Unbalanced_Terminal,
+                                        FORMAT(SUM(Under_Etched), 'N0') AS Under_Etched,
+                                        FORMAT(SUM(Wire_Burrs), 'N0') AS Wire_Burrs,
+                                        FORMAT(SUM(Others), 'N0') AS Others
+                                FROM VI_DataManagement_History_tb 
+                                WHERE
+                                    DateTime BETWEEN @StartDate AND @EndDate 
+                                GROUP BY 
+                                    DateTime, AssociateName, Remarks, Lot_Num, Part_Num, Good, Reject, Total, Yield 
+                               ORDER BY DateTime DESC;"
+
+            Dim startDate As DateTime = History_Form2.dtpStartDate.Value.Date
+            Dim endDate As DateTime = History_Form2.dtpEndDate.Value.Date.AddDays(1)
+            command.Parameters.AddWithValue("@StartDate", startDate)
+            command.Parameters.AddWithValue("@EndDate", endDate)
+
+
+            Dim rdr As SqlDataReader = command.ExecuteReader()
+            table.Load(rdr)
+
+            ' Bind data to DataGridView
+            History_Form2.DataGridView1.DataSource = table
+
+            ' Format DataGridView
+            For Each column As DataGridViewColumn In History_Form2.DataGridView1.Columns
+                column.HeaderCell.Style.Font = New Font("MS Reference Sans Serif", 11, FontStyle.Bold)
+                column.HeaderCell.Style.Alignment = DataGridViewContentAlignment.MiddleCenter
+                column.DefaultCellStyle.Alignment = DataGridViewContentAlignment.MiddleCenter
+                column.DefaultCellStyle.Font = New Font("MS Reference Sans Serif", 10)
+            Next
+
+            History2_TableDesign_ByDate_SUM()
+
+        End If
+
+        ' Close connection
+        ConClose()
+    End Sub
+    Sub GetHistory2_SUM()
+
+        Dim command As New SqlCommand("", Dbconnection)
+        Dim table As New DataTable
+
+        ' Open SQL connection
+        ConOpen()
+
+        If Dbconnection.State = ConnectionState.Open Then
+            command.Connection = Dbconnection
+
+            command.CommandText = "SELECT 
+                                        DateTime,
+                                        AssociateName,
+                                        Remarks, 
+                                        Lot_Num, 
+                                        Part_Num, 
+                                        FORMAT(SUM(Quad_Num), 'N0') AS Quad_Num,
+                                        Good, 
+                                        Reject, 
+                                        Total, 
+                                        Yield, 
+                                        FORMAT(SUM(Buy_off_Sampkes_Before_Tin_Dip), 'N0') AS Buy_off_Sampkes_Before_Tin_Dip,
+                                        FORMAT(SUM(Cross_Section_Sample), 'N0') AS Cross_Section_Sample,
+                                        FORMAT(SUM(In_Process), 'N0') AS In_Process,
+                                        FORMAT(SUM(Chipping), 'N0') AS Chipping,
+                                        FORMAT(SUM(Damaged_Body), 'N0') AS Damaged_Body,
+                                        FORMAT(SUM(Deep_Cut), 'N0') AS Deep_Cut,
+                                        FORMAT(SUM(Dicing_Burrs), 'N0') AS Dicing_Burrs,
+                                        FORMAT(SUM(Dicing_Fly_Off), 'N0') AS Dicing_Fly_Off,
+                                        FORMAT(SUM(Floor_Scrap), 'N0') AS Floor_Scrap,
+                                        FORMAT(SUM(Hole_on_Cavity), 'N0') AS Hole_on_Cavity,
+                                        FORMAT(SUM(Offset_Cut), 'N0') AS Offset_Cut,
+                                        FORMAT(SUM(Scratch_on_Body), 'N0') AS Scratch_on_Body,
+                                        FORMAT(SUM(Scratch_on_Terminal), 'N0') AS Scratch_on_Terminal,
+                                        FORMAT(SUM(Shallow_Cut), 'N0') AS Shallow_Cut,
+                                        FORMAT(SUM(Slant_Cut), 'N0') AS Slant_Cut,
+                                        FORMAT(SUM(Thin_Side), 'N0') AS Thin_Side,
+                                        FORMAT(SUM(Castellation_Seep), 'N0') AS Castellation_Seep,
+                                        FORMAT(SUM(Chemical_Seep), 'N0') AS Chemical_Seep,
+                                        FORMAT(SUM(Contamination_on_Body_and_Marking), 'N0') AS Contamination_on_Body_and_Marking,
+                                        FORMAT(SUM(Contamination_on_Epoxy), 'N0') AS Contamination_on_Epoxy,
+                                        FORMAT(SUM(Contamination_on_Terminal), 'N0') AS Contamination_on_Terminal,
+                                        FORMAT(SUM(Delamination), 'N0') AS Delamination,
+                                        FORMAT(SUM(Epoxy_Burrs), 'N0') AS Epoxy_Burrs,
+                                        FORMAT(SUM(Excess_Plating), 'N0') AS Excess_Plating,
+                                        FORMAT(SUM(Icicles), 'N0') AS Icicles,
+                                        FORMAT(SUM(No_Wire), 'N0') AS No_Wire,
+                                        FORMAT(SUM(Off_Centered_Terminal), 'N0') AS Off_Centered_Terminal,
+                                        FORMAT(SUM(Offset_Layer), 'N0') AS Offset_Layer,
+                                        FORMAT(SUM(Offset_Wire), 'N0') AS Offset_Wire,
+                                        FORMAT(SUM(Plating_Peel_Off), 'N0') AS Plating_Peel_Off,
+                                        FORMAT(SUM(Plating_Voids), 'N0') AS Plating_Voids,
+                                        FORMAT(SUM(Poor_Marking), 'N0') AS Poor_Marking,
+                                        FORMAT(SUM(Poor_Plating), 'N0') AS Poor_Plating,
+                                        FORMAT(SUM(Rough_Plating), 'N0') AS Rough_Plating,
+                                        FORMAT(SUM(Squeeze_Out), 'N0') AS Squeeze_Out,
+                                        FORMAT(SUM(Twin_Fuse), 'N0') AS Twin_Fuse,
+                                        FORMAT(SUM(Unbalanced_Terminal), 'N0') AS Unbalanced_Terminal,
+                                        FORMAT(SUM(Under_Etched), 'N0') AS Under_Etched,
+                                        FORMAT(SUM(Wire_Burrs), 'N0') AS Wire_Burrs,
+                                        FORMAT(SUM(Others), 'N0') AS Others
+                                FROM VI_DataManagement_History_tb 
+                                WHERE Part_Num = @part AND Lot_Num = @lot 
+                                GROUP BY 
+                                    DateTime, AssociateName, Remarks, Lot_Num, Part_Num, Good, Reject, Total, Yield;"
+
+            command.Parameters.AddWithValue("@part", History_PartNum)
+            command.Parameters.AddWithValue("@lot", History_LotNum)
+
+
+            Dim rdr As SqlDataReader = command.ExecuteReader()
+            table.Load(rdr)
+
+            ' Bind data to DataGridView
+            History_Form2.DataGridView1.DataSource = table
+
+            ' Format DataGridView
+            For Each column As DataGridViewColumn In History_Form2.DataGridView1.Columns
+                column.HeaderCell.Style.Font = New Font("MS Reference Sans Serif", 11, FontStyle.Bold)
+                column.HeaderCell.Style.Alignment = DataGridViewContentAlignment.MiddleCenter
+                column.DefaultCellStyle.Alignment = DataGridViewContentAlignment.MiddleCenter
+                column.DefaultCellStyle.Font = New Font("MS Reference Sans Serif", 10)
+            Next
+
+            History2_TableDesign_ByDate_SUM()
+
+        End If
+
+        ' Close connection
+        ConClose()
+    End Sub
 
 End Module

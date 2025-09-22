@@ -121,7 +121,7 @@
   <data name="resource.Image" type="System.Drawing.Bitmap, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
     <value>
         iVBORw0KGgoAAAANSUhEUgAAAgAAAAIACAYAAAD0eNT6AAAABGdBTUEAALGPC/xhBQAAAAlwSFlzAAAO
-        wAAADsABataJCQAAABl0RVh0U29mdHdhcmUAd3d3Lmlua3NjYXBlLm9yZ5vuPBoAADOiSURBVHhe7d1r
+        vQAADr0BR/uQrQAAABl0RVh0U29mdHdhcmUAd3d3Lmlua3NjYXBlLm9yZ5vuPBoAADOiSURBVHhe7d1r
         kFRlnudxY6bfzkZsxMTM7M5OxMZu7M7sbEzMbmjlc7IopLjf5KqgIhdRbMEbtpdG0R7RGFsBrzQ2Ld0j
         NN3eQASmJRwFBUQBaS8Nto0oSqHc5E63UlBQPBtPLvSQ/+cA9Tx5TuZz8nw/Ed83Y0/WySI550dVXi64
         oEoaGhr+Ril1RRRFU5RSzyul3lNKfa6U2qeUalVKaSIiynRtSqkDSqkWpdTvlFKroij6WRRFkwqFwpBC
@@ -348,7 +348,7 @@
   <data name="btnSave.Image" type="System.Drawing.Bitmap, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
     <value>
         iVBORw0KGgoAAAANSUhEUgAAAgAAAAIACAYAAAD0eNT6AAAABGdBTUEAALGPC/xhBQAAAAlwSFlzAAAO
-        wQAADsEBuJFr7QAAABl0RVh0U29mdHdhcmUAd3d3Lmlua3NjYXBlLm9yZ5vuPBoAADPSSURBVHhe7d15
+        vgAADr4B6kKxwAAAABl0RVh0U29mdHdhcmUAd3d3Lmlua3NjYXBlLm9yZ5vuPBoAADPSSURBVHhe7d15
         0BzFmedxYsb/zkZsxMTM7M5OxMZu7M7sbEzMbsDbWdXHe9+vbvHqQhISQgfoPpCEkNCF9CIwhzmMuQyy
         AQlsjDE+MRhjPGAw2GMMBmywOO0BazAwXmNjQ25kW3jU+ZSkN7Oruqu6vhnx+QcJdVZ1vs/ze6urs046
         qUGjra3tb5RSs4Ig2KGUOqCUelwp9YJS6rBS6l2llAYAZNp7Sqk3lVIvKqV+pJR6MAiCG4Ig2FQoFKYW

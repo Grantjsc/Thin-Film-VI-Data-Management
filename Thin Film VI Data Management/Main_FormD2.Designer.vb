@@ -31,6 +31,8 @@ Partial Class Main_FormD2
         Dim DataGridViewCellStyle6 As System.Windows.Forms.DataGridViewCellStyle = New System.Windows.Forms.DataGridViewCellStyle()
         Me.Guna2CustomGradientPanel1 = New Guna.UI2.WinForms.Guna2CustomGradientPanel()
         Me.Guna2GroupBox1 = New Guna.UI2.WinForms.Guna2GroupBox()
+        Me.txtRemarks = New Guna.UI2.WinForms.Guna2TextBox()
+        Me.Label12 = New System.Windows.Forms.Label()
         Me.btnSave = New Guna.UI2.WinForms.Guna2Button()
         Me.btnClear = New Guna.UI2.WinForms.Guna2Button()
         Me.lblFirstBE = New System.Windows.Forms.Label()
@@ -89,6 +91,8 @@ Partial Class Main_FormD2
         Me.Guna2GroupBox1.BorderColor = System.Drawing.Color.Black
         Me.Guna2GroupBox1.BorderRadius = 10
         Me.Guna2GroupBox1.BorderThickness = 6
+        Me.Guna2GroupBox1.Controls.Add(Me.txtRemarks)
+        Me.Guna2GroupBox1.Controls.Add(Me.Label12)
         Me.Guna2GroupBox1.Controls.Add(Me.btnSave)
         Me.Guna2GroupBox1.Controls.Add(Me.btnClear)
         Me.Guna2GroupBox1.Controls.Add(Me.lblFirstBE)
@@ -117,6 +121,48 @@ Partial Class Main_FormD2
         Me.Guna2GroupBox1.Size = New System.Drawing.Size(1194, 812)
         Me.Guna2GroupBox1.TabIndex = 34
         '
+        'txtRemarks
+        '
+        Me.txtRemarks.BackColor = System.Drawing.Color.Transparent
+        Me.txtRemarks.BorderColor = System.Drawing.Color.Black
+        Me.txtRemarks.BorderRadius = 10
+        Me.txtRemarks.Cursor = System.Windows.Forms.Cursors.IBeam
+        Me.txtRemarks.DefaultText = ""
+        Me.txtRemarks.DisabledState.BorderColor = System.Drawing.Color.FromArgb(CType(CType(208, Byte), Integer), CType(CType(208, Byte), Integer), CType(CType(208, Byte), Integer))
+        Me.txtRemarks.DisabledState.FillColor = System.Drawing.Color.FromArgb(CType(CType(226, Byte), Integer), CType(CType(226, Byte), Integer), CType(CType(226, Byte), Integer))
+        Me.txtRemarks.DisabledState.ForeColor = System.Drawing.Color.FromArgb(CType(CType(138, Byte), Integer), CType(CType(138, Byte), Integer), CType(CType(138, Byte), Integer))
+        Me.txtRemarks.DisabledState.PlaceholderForeColor = System.Drawing.Color.FromArgb(CType(CType(138, Byte), Integer), CType(CType(138, Byte), Integer), CType(CType(138, Byte), Integer))
+        Me.txtRemarks.FocusedState.BorderColor = System.Drawing.Color.FromArgb(CType(CType(94, Byte), Integer), CType(CType(148, Byte), Integer), CType(CType(255, Byte), Integer))
+        Me.txtRemarks.Font = New System.Drawing.Font("Segoe UI", 12.0!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.txtRemarks.ForeColor = System.Drawing.Color.Black
+        Me.txtRemarks.HoverState.BorderColor = System.Drawing.Color.FromArgb(CType(CType(94, Byte), Integer), CType(CType(148, Byte), Integer), CType(CType(255, Byte), Integer))
+        Me.txtRemarks.Location = New System.Drawing.Point(692, 727)
+        Me.txtRemarks.Margin = New System.Windows.Forms.Padding(6)
+        Me.txtRemarks.Multiline = True
+        Me.txtRemarks.Name = "txtRemarks"
+        Me.txtRemarks.PlaceholderForeColor = System.Drawing.Color.DarkGray
+        Me.txtRemarks.PlaceholderText = "Type your remarks here"
+        Me.txtRemarks.SelectedText = ""
+        Me.txtRemarks.ShadowDecoration.BorderRadius = 15
+        Me.txtRemarks.ShadowDecoration.Depth = 13
+        Me.txtRemarks.ShadowDecoration.Enabled = True
+        Me.txtRemarks.ShadowDecoration.Shadow = New System.Windows.Forms.Padding(0, 0, 8, 8)
+        Me.txtRemarks.Size = New System.Drawing.Size(292, 62)
+        Me.txtRemarks.TabIndex = 162
+        '
+        'Label12
+        '
+        Me.Label12.AutoSize = True
+        Me.Label12.BackColor = System.Drawing.Color.Transparent
+        Me.Label12.Font = New System.Drawing.Font("Segoe UI", 12.0!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.Label12.ForeColor = System.Drawing.Color.Black
+        Me.Label12.Location = New System.Drawing.Point(605, 727)
+        Me.Label12.Margin = New System.Windows.Forms.Padding(2, 0, 2, 0)
+        Me.Label12.Name = "Label12"
+        Me.Label12.Size = New System.Drawing.Size(79, 21)
+        Me.Label12.TabIndex = 163
+        Me.Label12.Text = "Remarks:"
+        '
         'btnSave
         '
         Me.btnSave.Anchor = CType((System.Windows.Forms.AnchorStyles.Bottom Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
@@ -136,7 +182,7 @@ Partial Class Main_FormD2
         Me.btnSave.Image = CType(resources.GetObject("btnSave.Image"), System.Drawing.Image)
         Me.btnSave.ImageAlign = System.Windows.Forms.HorizontalAlignment.Left
         Me.btnSave.ImageSize = New System.Drawing.Size(25, 25)
-        Me.btnSave.Location = New System.Drawing.Point(1010, 748)
+        Me.btnSave.Location = New System.Drawing.Point(1025, 739)
         Me.btnSave.Name = "btnSave"
         Me.btnSave.ShadowDecoration.BorderRadius = 15
         Me.btnSave.ShadowDecoration.Color = System.Drawing.Color.FromArgb(CType(CType(128, Byte), Integer), CType(CType(255, Byte), Integer), CType(CType(255, Byte), Integer))
@@ -164,7 +210,7 @@ Partial Class Main_FormD2
         Me.btnClear.HoverState.ForeColor = System.Drawing.Color.White
         Me.btnClear.ImageAlign = System.Windows.Forms.HorizontalAlignment.Left
         Me.btnClear.ImageSize = New System.Drawing.Size(45, 45)
-        Me.btnClear.Location = New System.Drawing.Point(361, 752)
+        Me.btnClear.Location = New System.Drawing.Point(556, 226)
         Me.btnClear.Name = "btnClear"
         Me.btnClear.ShadowDecoration.BorderRadius = 15
         Me.btnClear.ShadowDecoration.Color = System.Drawing.Color.FromArgb(CType(CType(255, Byte), Integer), CType(CType(128, Byte), Integer), CType(CType(128, Byte), Integer))
@@ -180,7 +226,7 @@ Partial Class Main_FormD2
         Me.lblFirstBE.BackColor = System.Drawing.Color.Transparent
         Me.lblFirstBE.Font = New System.Drawing.Font("Segoe UI Black", 14.25!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.lblFirstBE.ForeColor = System.Drawing.Color.Black
-        Me.lblFirstBE.Location = New System.Drawing.Point(653, 715)
+        Me.lblFirstBE.Location = New System.Drawing.Point(653, 683)
         Me.lblFirstBE.Margin = New System.Windows.Forms.Padding(2, 0, 2, 0)
         Me.lblFirstBE.Name = "lblFirstBE"
         Me.lblFirstBE.Size = New System.Drawing.Size(114, 31)
@@ -193,7 +239,7 @@ Partial Class Main_FormD2
         Me.lblDicingRej.BackColor = System.Drawing.Color.Transparent
         Me.lblDicingRej.Font = New System.Drawing.Font("Segoe UI Black", 14.25!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.lblDicingRej.ForeColor = System.Drawing.Color.Black
-        Me.lblDicingRej.Location = New System.Drawing.Point(65, 715)
+        Me.lblDicingRej.Location = New System.Drawing.Point(65, 683)
         Me.lblDicingRej.Margin = New System.Windows.Forms.Padding(2, 0, 2, 0)
         Me.lblDicingRej.Name = "lblDicingRej"
         Me.lblDicingRej.Size = New System.Drawing.Size(114, 31)
@@ -207,7 +253,7 @@ Partial Class Main_FormD2
         Me.Label9.BackColor = System.Drawing.Color.Transparent
         Me.Label9.Font = New System.Drawing.Font("Segoe UI Semibold", 12.0!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.Label9.ForeColor = System.Drawing.Color.Black
-        Me.Label9.Location = New System.Drawing.Point(609, 720)
+        Me.Label9.Location = New System.Drawing.Point(609, 688)
         Me.Label9.Margin = New System.Windows.Forms.Padding(2, 0, 2, 0)
         Me.Label9.Name = "Label9"
         Me.Label9.Size = New System.Drawing.Size(53, 21)
@@ -232,7 +278,7 @@ Partial Class Main_FormD2
         Me.Label10.BackColor = System.Drawing.Color.Transparent
         Me.Label10.Font = New System.Drawing.Font("Segoe UI Semibold", 12.0!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.Label10.ForeColor = System.Drawing.Color.Black
-        Me.Label10.Location = New System.Drawing.Point(20, 720)
+        Me.Label10.Location = New System.Drawing.Point(20, 688)
         Me.Label10.Margin = New System.Windows.Forms.Padding(2, 0, 2, 0)
         Me.Label10.Name = "Label10"
         Me.Label10.Size = New System.Drawing.Size(53, 21)
@@ -282,7 +328,7 @@ Partial Class Main_FormD2
         DataGridViewCellStyle3.ForeColor = System.Drawing.Color.Black
         Me.DataGridView2.RowsDefaultCellStyle = DataGridViewCellStyle3
         Me.DataGridView2.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.FullRowSelect
-        Me.DataGridView2.Size = New System.Drawing.Size(564, 441)
+        Me.DataGridView2.Size = New System.Drawing.Size(564, 407)
         Me.DataGridView2.TabIndex = 1
         Me.DataGridView2.TabStop = False
         '
@@ -318,7 +364,7 @@ Partial Class Main_FormD2
         DataGridViewCellStyle6.ForeColor = System.Drawing.Color.Black
         Me.DataGridView1.RowsDefaultCellStyle = DataGridViewCellStyle6
         Me.DataGridView1.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.FullRowSelect
-        Me.DataGridView1.Size = New System.Drawing.Size(564, 441)
+        Me.DataGridView1.Size = New System.Drawing.Size(564, 407)
         Me.DataGridView1.TabIndex = 0
         Me.DataGridView1.TabStop = False
         '
@@ -668,12 +714,12 @@ Partial Class Main_FormD2
         Me.Label8.BackColor = System.Drawing.Color.Transparent
         Me.Label8.Font = New System.Drawing.Font("Segoe UI Black", 14.25!, System.Drawing.FontStyle.Bold)
         Me.Label8.ForeColor = System.Drawing.Color.FromArgb(CType(CType(15, Byte), Integer), CType(CType(104, Byte), Integer), CType(CType(169, Byte), Integer))
-        Me.Label8.Location = New System.Drawing.Point(768, 243)
+        Me.Label8.Location = New System.Drawing.Point(765, 243)
         Me.Label8.Margin = New System.Windows.Forms.Padding(2, 0, 2, 0)
         Me.Label8.Name = "Label8"
-        Me.Label8.Size = New System.Drawing.Size(246, 25)
+        Me.Label8.Size = New System.Drawing.Size(253, 25)
         Me.Label8.TabIndex = 25
-        Me.Label8.Text = "-- FIRST BE-VI REJECTS --"
+        Me.Label8.Text = "-- Before SBE VI Rejects --"
         '
         'Label7
         '
@@ -751,4 +797,6 @@ Partial Class Main_FormD2
     Friend WithEvents btnClear As Guna.UI2.WinForms.Guna2Button
     Friend WithEvents txtYield As Guna.UI2.WinForms.Guna2TextBox
     Friend WithEvents Label11 As Label
+    Friend WithEvents txtRemarks As Guna.UI2.WinForms.Guna2TextBox
+    Friend WithEvents Label12 As Label
 End Class

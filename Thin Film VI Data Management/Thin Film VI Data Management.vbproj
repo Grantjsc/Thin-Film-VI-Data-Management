@@ -47,6 +47,9 @@
   <PropertyGroup>
     <OptionInfer>On</OptionInfer>
   </PropertyGroup>
+  <PropertyGroup>
+    <ApplicationIcon>db-inspection.ico</ApplicationIcon>
+  </PropertyGroup>
   <ItemGroup>
     <Reference Include="Guna.UI2, Version=2.0.4.7, Culture=neutral, PublicKeyToken=8b9d14aa5142e261, processorArchitecture=MSIL">
       <HintPath>..\packages\Guna.UI2.WinForms.2.0.4.7\lib\net472\Guna.UI2.dll</HintPath>
@@ -85,6 +88,12 @@
     <Compile Include="AddDelete_Associate_Form.vb">
       <SubType>Form</SubType>
     </Compile>
+    <Compile Include="AddDelete_PN_Form.Designer.vb">
+      <DependentUpon>AddDelete_PN_Form.vb</DependentUpon>
+    </Compile>
+    <Compile Include="AddDelete_PN_Form.vb">
+      <SubType>Form</SubType>
+    </Compile>
     <Compile Include="AddDelete_RejectType_Form.Designer.vb">
       <DependentUpon>AddDelete_RejectType_Form.vb</DependentUpon>
     </Compile>
@@ -105,6 +114,18 @@
     <Compile Include="History_Form.vb">
       <SubType>Form</SubType>
     </Compile>
+    <Compile Include="History_Form2.Designer.vb">
+      <DependentUpon>History_Form2.vb</DependentUpon>
+    </Compile>
+    <Compile Include="History_Form2.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Loading_Form.Designer.vb">
+      <DependentUpon>Loading_Form.vb</DependentUpon>
+    </Compile>
+    <Compile Include="Loading_Form.vb">
+      <SubType>Form</SubType>
+    </Compile>
     <Compile Include="Main_Form.Designer.vb">
       <DependentUpon>Main_Form.vb</DependentUpon>
     </Compile>
@@ -115,6 +136,12 @@
       <DependentUpon>Main_FormD2.vb</DependentUpon>
     </Compile>
     <Compile Include="Main_FormD2.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Main_FormD3.Designer.vb">
+      <DependentUpon>Main_FormD3.vb</DependentUpon>
+    </Compile>
+    <Compile Include="Main_FormD3.vb">
       <SubType>Form</SubType>
     </Compile>
     <Compile Include="My Project\AssemblyInfo.vb" />
@@ -138,6 +165,9 @@
     <EmbeddedResource Include="AddDelete_Associate_Form.resx">
       <DependentUpon>AddDelete_Associate_Form.vb</DependentUpon>
     </EmbeddedResource>
+    <EmbeddedResource Include="AddDelete_PN_Form.resx">
+      <DependentUpon>AddDelete_PN_Form.vb</DependentUpon>
+    </EmbeddedResource>
     <EmbeddedResource Include="AddDelete_RejectType_Form.resx">
       <DependentUpon>AddDelete_RejectType_Form.vb</DependentUpon>
     </EmbeddedResource>
@@ -147,11 +177,20 @@
     <EmbeddedResource Include="History_Form.resx">
       <DependentUpon>History_Form.vb</DependentUpon>
     </EmbeddedResource>
+    <EmbeddedResource Include="History_Form2.resx">
+      <DependentUpon>History_Form2.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Loading_Form.resx">
+      <DependentUpon>Loading_Form.vb</DependentUpon>
+    </EmbeddedResource>
     <EmbeddedResource Include="Main_Form.resx">
       <DependentUpon>Main_Form.vb</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="Main_FormD2.resx">
       <DependentUpon>Main_FormD2.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Main_FormD3.resx">
+      <DependentUpon>Main_FormD3.vb</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="My Project\Resources.resx">
       <Generator>VbMyResourcesResXFileCodeGenerator</Generator>
@@ -172,6 +211,9 @@
     </None>
     <None Include="App.config" />
     <None Include="packages.config" />
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="db-inspection.ico" />
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.VisualBasic.targets" />
 </Project>

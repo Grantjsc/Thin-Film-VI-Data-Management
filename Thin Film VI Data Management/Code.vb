@@ -11,6 +11,16 @@
             .Show()
         End With
     End Sub
+
+    Sub ShowHistory2()
+        With History_Form2
+            .TopLevel = False
+            Form1.MasterPanel.Controls.Add(History_Form2)
+            .WindowState = FormWindowState.Maximized
+            .BringToFront()
+            .Show()
+        End With
+    End Sub
     Sub ShowAddDeleteAssociateForm()
         With AddDelete_Associate_Form
             .TopLevel = False
@@ -40,6 +50,16 @@
         End Select
     End Sub
 
+    Sub ShowAddDelete_PNForm()
+        With AddDelete_PN_Form
+            .TopLevel = False
+            Form1.MasterPanel.Controls.Add(AddDelete_PN_Form)
+            .WindowState = FormWindowState.Maximized
+            .BringToFront()
+            .Show()
+        End With
+    End Sub
+
     '======================< Main_Form Code >======================
 
     Sub Show_MainForm()
@@ -56,6 +76,16 @@
         With Main_FormD2
             .TopLevel = False
             Form1.MasterPanel.Controls.Add(Main_FormD2)
+            .WindowState = FormWindowState.Maximized
+            .BringToFront()
+            .Show()
+        End With
+    End Sub
+
+    Sub Show_MainFormD3()
+        With Main_FormD3
+            .TopLevel = False
+            Form1.MasterPanel.Controls.Add(Main_FormD3)
             .WindowState = FormWindowState.Maximized
             .BringToFront()
             .Show()
@@ -156,11 +186,27 @@
                                      MessageBoxButtons.YesNo, MessageBoxIcon.Question)
 
             If result = DialogResult.Yes Then
+                'UpdateAll_Qty_Dicing()
+                'UpdateAll_Qty_FirstBE()
+
+                'MoveDicingDataToMaster()
+                'MoveFirstBE_DataToMaster()
+
+                'ResetDicingQuads()
+                'ResetFirstBE_Quads()
+
+                'MsgBox("The data has been saved successfully.")
+
+                'ClearDetails()
+
+
+                '***<REQUIRED FLOW>***
                 UpdateAll_Qty_Dicing()
                 UpdateAll_Qty_FirstBE()
 
-                MoveDicingDataToMaster()
-                MoveFirstBE_DataToMaster()
+                Add_Data_toHistory()
+                Update_History_From_Dicing_WithArray()
+                Update_History_From_FirstBE_WithArray()
 
                 ResetDicingQuads()
                 ResetFirstBE_Quads()
@@ -172,6 +218,34 @@
             End If
 
         End If
+
+    End Sub
+
+
+    '======================< History_Form2 Code >======================
+
+    Sub History2_SearchTriggger()
+
+        Select Case SUM_Button
+            Case 1 'SUM
+
+                History_Form2.btnSUM.ForeColor = Color.White
+                History_Form2.btnSUM.FillColor = SystemColors.ActiveCaption
+
+                History_Form2.btnPerQuad.ForeColor = Color.Black
+                History_Form2.btnPerQuad.FillColor = Color.Transparent
+
+
+            Case 2 'Per-Quad
+
+
+                History_Form2.btnSUM.ForeColor = Color.Black
+                History_Form2.btnSUM.FillColor = Color.Transparent
+
+                History_Form2.btnPerQuad.ForeColor = Color.White
+                History_Form2.btnPerQuad.FillColor = SystemColors.ActiveCaption
+
+        End Select
 
     End Sub
 

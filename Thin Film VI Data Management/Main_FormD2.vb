@@ -9,6 +9,11 @@
         'Load_Table2()
 
         Get_AssociateName_Suggestion()
+        Get_Partnumber_Suggestion()
+    End Sub
+
+    Private Sub txtPartNum_Enter(sender As Object, e As EventArgs) Handles txtPartNum.Enter
+        Get_Partnumber_Suggestion()
     End Sub
 
     Private Sub txtPartNum_KeyUp(sender As Object, e As KeyEventArgs) Handles txtPartNum.KeyUp
@@ -50,7 +55,7 @@
     Private Sub txtQtyInput_KeyUp(sender As Object, e As KeyEventArgs) Handles txtQtyInput.KeyUp
         If e.KeyCode = Keys.Enter Then
 
-            btnSave.Enabled = True
+            'btnSave.Enabled = True
             Load_Table1()
             Load_Table2()
 
@@ -77,6 +82,7 @@
 
             'LoadRejectTotals() ' from database
             ComputeRejectTotalsFromGrid() 'from DataGridView
+            btnSave.Enabled = True
 
         End If
     End Sub
@@ -91,6 +97,7 @@
 
             'LoadRejectTotals() ' from database
             ComputeRejectTotalsFromGrid() 'from DataGridView
+            btnSave.Enabled = True
 
         End If
     End Sub
@@ -98,6 +105,5 @@
     Private Sub btnSave_Click(sender As Object, e As EventArgs) Handles btnSave.Click
         SaveData()
     End Sub
-
 
 End Class

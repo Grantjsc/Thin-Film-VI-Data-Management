@@ -39,6 +39,7 @@ Partial Class AddDelete_Associate_Form
         Me.Label3 = New System.Windows.Forms.Label()
         Me.txtLN = New Guna.UI2.WinForms.Guna2TextBox()
         Me.Guna2HtmlLabel1 = New Guna.UI2.WinForms.Guna2HtmlLabel()
+        Me.Label2 = New System.Windows.Forms.Label()
         Me.Guna2CustomGradientPanel1.SuspendLayout()
         Me.Guna2GroupBox1.SuspendLayout()
         CType(Me.DataGridView1, System.ComponentModel.ISupportInitialize).BeginInit()
@@ -65,6 +66,7 @@ Partial Class AddDelete_Associate_Form
         Me.Guna2GroupBox1.BorderColor = System.Drawing.Color.Black
         Me.Guna2GroupBox1.BorderRadius = 10
         Me.Guna2GroupBox1.BorderThickness = 6
+        Me.Guna2GroupBox1.Controls.Add(Me.Label2)
         Me.Guna2GroupBox1.Controls.Add(Me.txtSearch)
         Me.Guna2GroupBox1.Controls.Add(Me.btnClose)
         Me.Guna2GroupBox1.Controls.Add(Me.DataGridView1)
@@ -100,10 +102,10 @@ Partial Class AddDelete_Associate_Form
         Me.txtSearch.HoverState.BorderColor = System.Drawing.Color.LightGray
         Me.txtSearch.IconLeft = CType(resources.GetObject("txtSearch.IconLeft"), System.Drawing.Image)
         Me.txtSearch.IconLeftOffset = New System.Drawing.Point(5, 0)
-        Me.txtSearch.Location = New System.Drawing.Point(57, 367)
+        Me.txtSearch.Location = New System.Drawing.Point(211, 352)
         Me.txtSearch.Margin = New System.Windows.Forms.Padding(3, 4, 3, 4)
         Me.txtSearch.Name = "txtSearch"
-        Me.txtSearch.PlaceholderText = "Type associate name here"
+        Me.txtSearch.PlaceholderText = "Type associate name here to search"
         Me.txtSearch.SelectedText = ""
         Me.txtSearch.Size = New System.Drawing.Size(507, 34)
         Me.txtSearch.TabIndex = 156
@@ -147,7 +149,8 @@ Partial Class AddDelete_Associate_Form
         DataGridViewCellStyle1.WrapMode = System.Windows.Forms.DataGridViewTriState.[True]
         Me.DataGridView1.ColumnHeadersDefaultCellStyle = DataGridViewCellStyle1
         Me.DataGridView1.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize
-        Me.DataGridView1.Location = New System.Drawing.Point(57, 408)
+        Me.DataGridView1.ColumnHeadersVisible = False
+        Me.DataGridView1.Location = New System.Drawing.Point(57, 393)
         Me.DataGridView1.Name = "DataGridView1"
         Me.DataGridView1.ReadOnly = True
         DataGridViewCellStyle2.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft
@@ -163,7 +166,7 @@ Partial Class AddDelete_Associate_Form
         DataGridViewCellStyle3.ForeColor = System.Drawing.Color.Black
         Me.DataGridView1.RowsDefaultCellStyle = DataGridViewCellStyle3
         Me.DataGridView1.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.FullRowSelect
-        Me.DataGridView1.Size = New System.Drawing.Size(926, 367)
+        Me.DataGridView1.Size = New System.Drawing.Size(926, 382)
         Me.DataGridView1.TabIndex = 0
         Me.DataGridView1.TabStop = False
         '
@@ -330,6 +333,20 @@ Partial Class AddDelete_Associate_Form
         Me.Guna2HtmlLabel1.Text = "<b>Note:</b> (Please press enter key after typing the qty input from PMC to enter" &
     " rejects)"
         '
+        'Label2
+        '
+        Me.Label2.Anchor = System.Windows.Forms.AnchorStyles.Top
+        Me.Label2.AutoSize = True
+        Me.Label2.BackColor = System.Drawing.Color.Transparent
+        Me.Label2.Font = New System.Drawing.Font("Segoe UI", 12.0!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.Label2.ForeColor = System.Drawing.Color.FromArgb(CType(CType(15, Byte), Integer), CType(CType(104, Byte), Integer), CType(CType(169, Byte), Integer))
+        Me.Label2.Location = New System.Drawing.Point(63, 359)
+        Me.Label2.Margin = New System.Windows.Forms.Padding(2, 0, 2, 0)
+        Me.Label2.Name = "Label2"
+        Me.Label2.Size = New System.Drawing.Size(143, 21)
+        Me.Label2.TabIndex = 157
+        Me.Label2.Text = "List of Associates:"
+        '
         'AddDelete_Associate_Form
         '
         Me.AutoScaleDimensions = New System.Drawing.SizeF(6.0!, 13.0!)
@@ -341,6 +358,7 @@ Partial Class AddDelete_Associate_Form
         Me.Text = "AddDelete_Associate_Form"
         Me.Guna2CustomGradientPanel1.ResumeLayout(False)
         Me.Guna2GroupBox1.ResumeLayout(False)
+        Me.Guna2GroupBox1.PerformLayout()
         CType(Me.DataGridView1, System.ComponentModel.ISupportInitialize).EndInit()
         Me.Guna2GroupBox2.ResumeLayout(False)
         Me.Guna2GroupBox2.PerformLayout()
@@ -361,4 +379,5 @@ Partial Class AddDelete_Associate_Form
     Friend WithEvents btnClose As Guna.UI2.WinForms.Guna2Button
     Friend WithEvents btnAdd As Guna.UI2.WinForms.Guna2Button
     Friend WithEvents txtSearch As Guna.UI2.WinForms.Guna2TextBox
+    Friend WithEvents Label2 As Label
 End Class
