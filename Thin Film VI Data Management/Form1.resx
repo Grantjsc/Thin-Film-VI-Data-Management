@@ -124,7 +124,7 @@
   <data name="ViewDataHistoryToolStripMenuItem.Image" type="System.Drawing.Bitmap, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
     <value>
         iVBORw0KGgoAAAANSUhEUgAAAgAAAAIACAYAAAD0eNT6AAAABGdBTUEAALGPC/xhBQAAAAlwSFlzAAAO
-        vQAADr0BR/uQrQAAABl0RVh0U29mdHdhcmUAd3d3Lmlua3NjYXBlLm9yZ5vuPBoAAFkjSURBVHhe7Z0J
+        vAAADrwBlbxySQAAABl0RVh0U29mdHdhcmUAd3d3Lmlua3NjYXBlLm9yZ5vuPBoAAFkjSURBVHhe7Z0J
         tBxFvf+DgoJkegKyKAK5XX1JgCAgQQRBCZsYICHTkyHTE4IBJIKiuOIGGBYB0SeLT56ACoLyIAioIAK5
         3W2QByqIyt+V5SH7Eklud1/CnvmfmnvjG7/d907XTPds/f2c8zlHw61f1dRU/bqnl6pJkwghhBBCCCGE
         EEIIIYQQQgghhBBCCCGEEEIIIYQQQgghhBBCCCGEEEIIIYQQQgghhBBCCCGEEEIIIYQQQgghhBBCCCGE
@@ -511,7 +511,7 @@
   <data name="SettingsToolStripMenuItem.Image" type="System.Drawing.Bitmap, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
     <value>
         iVBORw0KGgoAAAANSUhEUgAAAgAAAAIACAYAAAD0eNT6AAAABGdBTUEAALGPC/xhBQAAAAlwSFlzAAAN
-        0QAADdEBwivf4wAAABl0RVh0U29mdHdhcmUAd3d3Lmlua3NjYXBlLm9yZ5vuPBoAAKNwSURBVHhe7d11
+        0AAADdABEGw9BwAAABl0RVh0U29mdHdhcmUAd3d3Lmlua3NjYXBlLm9yZ5vuPBoAAKNwSURBVHhe7d11
         lBVH9gfw77gwigwMzGADg8wMzAyM4O5OIEASNEiCRQgxoiRY3N2dbNzdPRvb7GY3sq5Zd/mt1O/c5rFL
         6jbQUv1e93v3j885ORXmdb+u6rr1uqtuQSkFIZINgAoAawFcA+ARAF8H8DMA/wZA/yBZ/QnApwBeBHAn
         gB0AxgHI0q+RECK1sQIhogpAXwBnAnjPJjCmut8BuAvAAgDZ+rUTQqQeViBE1ADoDODGFPh1b8p3ARyq

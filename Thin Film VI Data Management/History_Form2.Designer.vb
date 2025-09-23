@@ -1,9 +1,9 @@
-﻿<Global.Microsoft.VisualBasic.CompilerServices.DesignerGenerated()> _
+﻿<Global.Microsoft.VisualBasic.CompilerServices.DesignerGenerated()>
 Partial Class History_Form2
     Inherits System.Windows.Forms.Form
 
     'Form overrides dispose to clean up the component list.
-    <System.Diagnostics.DebuggerNonUserCode()> _
+    <System.Diagnostics.DebuggerNonUserCode()>
     Protected Overrides Sub Dispose(ByVal disposing As Boolean)
         Try
             If disposing AndAlso components IsNot Nothing Then
@@ -20,7 +20,7 @@ Partial Class History_Form2
     'NOTE: The following procedure is required by the Windows Form Designer
     'It can be modified using the Windows Form Designer.  
     'Do not modify it using the code editor.
-    <System.Diagnostics.DebuggerStepThrough()> _
+    <System.Diagnostics.DebuggerStepThrough()>
     Private Sub InitializeComponent()
         Dim resources As System.ComponentModel.ComponentResourceManager = New System.ComponentModel.ComponentResourceManager(GetType(History_Form2))
         Me.Guna2CustomGradientPanel1 = New Guna.UI2.WinForms.Guna2CustomGradientPanel()
@@ -34,7 +34,7 @@ Partial Class History_Form2
         Me.txtSearch = New Guna.UI2.WinForms.Guna2TextBox()
         Me.Guna2HtmlLabel2 = New Guna.UI2.WinForms.Guna2HtmlLabel()
         Me.PictureBox3 = New System.Windows.Forms.PictureBox()
-        Me.btmExport = New Guna.UI2.WinForms.Guna2Button()
+        Me.btnExport = New Guna.UI2.WinForms.Guna2Button()
         Me.btnReload = New System.Windows.Forms.Button()
         Me.Guna2GroupBox2 = New Guna.UI2.WinForms.Guna2GroupBox()
         Me.btnLoad = New Guna.UI2.WinForms.Guna2CircleButton()
@@ -44,6 +44,7 @@ Partial Class History_Form2
         Me.dtpStartDate = New Guna.UI2.WinForms.Guna2DateTimePicker()
         Me.Label1 = New System.Windows.Forms.Label()
         Me.lblProcessName = New System.Windows.Forms.Label()
+        Me.FolderBrowserDialog1 = New System.Windows.Forms.FolderBrowserDialog()
         Me.Guna2CustomGradientPanel1.SuspendLayout()
         Me.Guna2GroupBox1.SuspendLayout()
         Me.Panel1.SuspendLayout()
@@ -79,7 +80,7 @@ Partial Class History_Form2
         Me.Guna2GroupBox1.Controls.Add(Me.txtSearch)
         Me.Guna2GroupBox1.Controls.Add(Me.Guna2HtmlLabel2)
         Me.Guna2GroupBox1.Controls.Add(Me.PictureBox3)
-        Me.Guna2GroupBox1.Controls.Add(Me.btmExport)
+        Me.Guna2GroupBox1.Controls.Add(Me.btnExport)
         Me.Guna2GroupBox1.Controls.Add(Me.btnReload)
         Me.Guna2GroupBox1.Controls.Add(Me.Guna2GroupBox2)
         Me.Guna2GroupBox1.Controls.Add(Me.lblProcessName)
@@ -240,30 +241,30 @@ Partial Class History_Form2
         Me.PictureBox3.TabIndex = 228
         Me.PictureBox3.TabStop = False
         '
-        'btmExport
+        'btnExport
         '
-        Me.btmExport.Anchor = CType((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
-        Me.btmExport.BackColor = System.Drawing.Color.Transparent
-        Me.btmExport.BorderRadius = 5
-        Me.btmExport.BorderThickness = 2
-        Me.btmExport.DisabledState.BorderColor = System.Drawing.Color.DarkGray
-        Me.btmExport.DisabledState.CustomBorderColor = System.Drawing.Color.DarkGray
-        Me.btmExport.DisabledState.FillColor = System.Drawing.Color.FromArgb(CType(CType(169, Byte), Integer), CType(CType(169, Byte), Integer), CType(CType(169, Byte), Integer))
-        Me.btmExport.DisabledState.ForeColor = System.Drawing.Color.FromArgb(CType(CType(141, Byte), Integer), CType(CType(141, Byte), Integer), CType(CType(141, Byte), Integer))
-        Me.btmExport.FillColor = System.Drawing.SystemColors.Control
-        Me.btmExport.Font = New System.Drawing.Font("Segoe UI", 12.0!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.btmExport.ForeColor = System.Drawing.Color.Black
-        Me.btmExport.HoverState.ForeColor = System.Drawing.Color.Green
-        Me.btmExport.HoverState.Image = CType(resources.GetObject("resource.Image1"), System.Drawing.Image)
-        Me.btmExport.Image = CType(resources.GetObject("btmExport.Image"), System.Drawing.Image)
-        Me.btmExport.ImageAlign = System.Windows.Forms.HorizontalAlignment.Left
-        Me.btmExport.ImageSize = New System.Drawing.Size(25, 25)
-        Me.btmExport.Location = New System.Drawing.Point(1029, 765)
-        Me.btmExport.Name = "btmExport"
-        Me.btmExport.Size = New System.Drawing.Size(141, 33)
-        Me.btmExport.TabIndex = 226
-        Me.btmExport.Text = "Export"
-        Me.btmExport.TextOffset = New System.Drawing.Point(5, 0)
+        Me.btnExport.Anchor = CType((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
+        Me.btnExport.BackColor = System.Drawing.Color.Transparent
+        Me.btnExport.BorderRadius = 5
+        Me.btnExport.BorderThickness = 2
+        Me.btnExport.DisabledState.BorderColor = System.Drawing.Color.DarkGray
+        Me.btnExport.DisabledState.CustomBorderColor = System.Drawing.Color.DarkGray
+        Me.btnExport.DisabledState.FillColor = System.Drawing.Color.FromArgb(CType(CType(169, Byte), Integer), CType(CType(169, Byte), Integer), CType(CType(169, Byte), Integer))
+        Me.btnExport.DisabledState.ForeColor = System.Drawing.Color.FromArgb(CType(CType(141, Byte), Integer), CType(CType(141, Byte), Integer), CType(CType(141, Byte), Integer))
+        Me.btnExport.FillColor = System.Drawing.SystemColors.Control
+        Me.btnExport.Font = New System.Drawing.Font("Segoe UI", 12.0!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.btnExport.ForeColor = System.Drawing.Color.Black
+        Me.btnExport.HoverState.ForeColor = System.Drawing.Color.Green
+        Me.btnExport.HoverState.Image = CType(resources.GetObject("resource.Image1"), System.Drawing.Image)
+        Me.btnExport.Image = CType(resources.GetObject("btnExport.Image"), System.Drawing.Image)
+        Me.btnExport.ImageAlign = System.Windows.Forms.HorizontalAlignment.Left
+        Me.btnExport.ImageSize = New System.Drawing.Size(25, 25)
+        Me.btnExport.Location = New System.Drawing.Point(1029, 765)
+        Me.btnExport.Name = "btnExport"
+        Me.btnExport.Size = New System.Drawing.Size(141, 33)
+        Me.btnExport.TabIndex = 226
+        Me.btnExport.Text = "Export"
+        Me.btnExport.TextOffset = New System.Drawing.Point(5, 0)
         '
         'btnReload
         '
@@ -427,7 +428,7 @@ Partial Class History_Form2
     Friend WithEvents Guna2CustomGradientPanel1 As Guna.UI2.WinForms.Guna2CustomGradientPanel
     Friend WithEvents Guna2GroupBox1 As Guna.UI2.WinForms.Guna2GroupBox
     Friend WithEvents lblProcessName As Label
-    Friend WithEvents btmExport As Guna.UI2.WinForms.Guna2Button
+    Friend WithEvents btnExport As Guna.UI2.WinForms.Guna2Button
     Friend WithEvents btnReload As Button
     Friend WithEvents Guna2GroupBox2 As Guna.UI2.WinForms.Guna2GroupBox
     Friend WithEvents btnLoad As Guna.UI2.WinForms.Guna2CircleButton
@@ -445,4 +446,5 @@ Partial Class History_Form2
     Friend WithEvents btnPerQuad As Guna.UI2.WinForms.Guna2Button
     Friend WithEvents btnSUM As Guna.UI2.WinForms.Guna2Button
     Friend WithEvents Panel1 As Panel
+    Friend WithEvents FolderBrowserDialog1 As FolderBrowserDialog
 End Class

@@ -1479,10 +1479,12 @@ Module Query_Module
             ' Rename column headers
             '.DataGridView1.Columns("ID").Visible = False
             .DataGridView1.Columns("Quad_Num").Visible = True
+            .DataGridView1.Columns("DateTime").HeaderText = "Date and Time"
             .DataGridView1.Columns("AssociateName").HeaderText = "Associate Name"
             .DataGridView1.Columns("Lot_Num").HeaderText = "Lot number"
             .DataGridView1.Columns("Part_Num").HeaderText = "Part number"
             .DataGridView1.Columns("Quad_Num").HeaderText = "Quad number"
+            .DataGridView1.Columns("Yield").HeaderText = "Yield (%)"
 
             'Dicing Rejects
             .DataGridView1.Columns("Buy_off_Sampkes_Before_Tin_Dip").HeaderText = "Buy off Samples Before Tin Dip"
@@ -1753,9 +1755,11 @@ Module Query_Module
             ' Rename column headers
             '.DataGridView1.Columns("ID").Visible = False
             .DataGridView1.Columns("Quad_Num").Visible = False
+            .DataGridView1.Columns("DateTime").HeaderText = "Date and Time"
             .DataGridView1.Columns("AssociateName").HeaderText = "Associate Name"
             .DataGridView1.Columns("Lot_Num").HeaderText = "Lot number"
             .DataGridView1.Columns("Part_Num").HeaderText = "Part number"
+            .DataGridView1.Columns("Yield").HeaderText = "Yield (%)"
 
             'Dicing Rejects
             .DataGridView1.Columns("Buy_off_Sampkes_Before_Tin_Dip").HeaderText = "Buy off Samples Before Tin Dip"

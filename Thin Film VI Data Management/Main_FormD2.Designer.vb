@@ -752,6 +752,7 @@ Partial Class Main_FormD2
         Me.ClientSize = New System.Drawing.Size(1264, 847)
         Me.Controls.Add(Me.Guna2CustomGradientPanel1)
         Me.FormBorderStyle = System.Windows.Forms.FormBorderStyle.None
+        Me.Icon = CType(resources.GetObject("$this.Icon"), System.Drawing.Icon)
         Me.Name = "Main_FormD2"
         Me.Text = "Main_FormD2"
         Me.Guna2CustomGradientPanel1.ResumeLayout(False)

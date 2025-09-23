@@ -1,4 +1,8 @@
-﻿Module Function_Module
+﻿Imports System.IO
+Imports System.Net.Mail
+Imports OfficeOpenXml
+Imports OfficeOpenXml.Style
+Module Function_Module
 
     '======================< Form1 Code >======================
 
@@ -247,6 +251,202 @@
 
         End Select
 
+    End Sub
+
+    Public HistoryColumns As String()
+
+    Public Sub ExportHistory(dgv As DataGridView, filePath As String)
+
+        OfficeOpenXml.ExcelPackage.LicenseContext = OfficeOpenXml.LicenseContext.NonCommercial
+
+        Using package As New ExcelPackage()
+            Dim ws = package.Workbook.Worksheets.Add("VI Rejects")
+
+            '--- your HistoryColumns list ---
+            Select Case SUM_Button
+                Case 1 'SUM
+                    HistoryColumns = {
+                                        "DateTime",
+                                        "AssociateName",
+                                        "Remarks",
+                                        "Lot_Num",
+                                        "Part_Num",
+                                        "Good",
+                                        "Reject",
+                                        "Total",
+                                        "Yield",
+                                        "Buy_off_Sampkes_Before_Tin_Dip",
+                                        "Cross_Section_Sample",
+                                        "In_Process",
+                                        "Chipping",
+                                        "Damaged_Body",
+                                        "Deep_Cut",
+                                        "Dicing_Burrs",
+                                        "Dicing_Fly_Off",
+                                        "Floor_Scrap",
+                                        "Hole_on_Cavity",
+                                        "Offset_Cut",
+                                        "Scratch_on_Body",
+                                        "Scratch_on_Terminal",
+                                        "Shallow_Cut",
+                                        "Slant_Cut",
+                                        "Thin_Side",
+                                        "Castellation_Seep",
+                                        "Chemical_Seep",
+                                        "Contamination_on_Body_and_Marking",
+                                        "Contamination_on_Epoxy",
+                                        "Contamination_on_Terminal",
+                                        "Delamination",
+                                        "Epoxy_Burrs",
+                                        "Excess_Plating",
+                                        "Icicles",
+                                        "No_Wire",
+                                        "Off_Centered_Terminal",
+                                        "Offset_Layer",
+                                        "Offset_Wire",
+                                        "Plating_Peel_Off",
+                                        "Plating_Voids",
+                                        "Poor_Marking",
+                                        "Poor_Plating",
+                                        "Rough_Plating",
+                                        "Squeeze_Out",
+                                        "Twin_Fuse",
+                                        "Unbalanced_Terminal",
+                                        "Under_Etched",
+                                        "Wire_Burrs",
+                                        "Others"
+                                    }
+                Case 2 'Per-Quad
+                    HistoryColumns = {
+                                        "DateTime",
+                                        "AssociateName",
+                                        "Remarks",
+                                        "Lot_Num",
+                                        "Part_Num",
+                                        "Quad_Num",
+                                        "Good",
+                                        "Reject",
+                                        "Total",
+                                        "Yield",
+                                        "Buy_off_Sampkes_Before_Tin_Dip",
+                                        "Cross_Section_Sample",
+                                        "In_Process",
+                                        "Chipping",
+                                        "Damaged_Body",
+                                        "Deep_Cut",
+                                        "Dicing_Burrs",
+                                        "Dicing_Fly_Off",
+                                        "Floor_Scrap",
+                                        "Hole_on_Cavity",
+                                        "Offset_Cut",
+                                        "Scratch_on_Body",
+                                        "Scratch_on_Terminal",
+                                        "Shallow_Cut",
+                                        "Slant_Cut",
+                                        "Thin_Side",
+                                        "Castellation_Seep",
+                                        "Chemical_Seep",
+                                        "Contamination_on_Body_and_Marking",
+                                        "Contamination_on_Epoxy",
+                                        "Contamination_on_Terminal",
+                                        "Delamination",
+                                        "Epoxy_Burrs",
+                                        "Excess_Plating",
+                                        "Icicles",
+                                        "No_Wire",
+                                        "Off_Centered_Terminal",
+                                        "Offset_Layer",
+                                        "Offset_Wire",
+                                        "Plating_Peel_Off",
+                                        "Plating_Voids",
+                                        "Poor_Marking",
+                                        "Poor_Plating",
+                                        "Rough_Plating",
+                                        "Squeeze_Out",
+                                        "Twin_Fuse",
+                                        "Unbalanced_Terminal",
+                                        "Under_Etched",
+                                        "Wire_Burrs",
+                                        "Others"
+                                    }
+            End Select
+
+
+
+            '--- Step 2: Write column headers (Row 2) ---
+            Dim colIndex As Integer = 1
+            For Each colName In HistoryColumns
+                If dgv.Columns.Contains(colName) Then
+                    ws.Cells(2, colIndex).Value = dgv.Columns(colName).HeaderText
+                    ws.Cells(2, colIndex).Style.Font.Bold = True
+                    ws.Cells(2, colIndex).Style.Fill.PatternType = ExcelFillStyle.Solid
+                    ws.Cells(2, colIndex).Style.Fill.BackgroundColor.SetColor(Color.LightGray)
+                    colIndex += 1
+                End If
+            Next
+
+            '--- Step 2a: Write sub-headers (Row 1) ---
+            ' find start/end indices for the grouped columns
+            Dim dicingStart As Integer = Array.IndexOf(HistoryColumns, "Buy_off_Sampkes_Before_Tin_Dip") + 1
+            Dim dicingEnd As Integer = Array.IndexOf(HistoryColumns, "Thin_Side") + 1
+            Dim firstbeviStart As Integer = Array.IndexOf(HistoryColumns, "Castellation_Seep") + 1
+            Dim firstbeviEnd As Integer = Array.IndexOf(HistoryColumns, "Others") + 1
+
+            ' only draw if indices valid
+            If dicingStart > 0 AndAlso dicingEnd >= dicingStart Then
+                ws.Cells(1, dicingStart, 1, dicingEnd).Merge = True
+                ws.Cells(1, dicingStart).Value = "Dicing Rejects"
+                ws.Cells(1, dicingStart).Style.HorizontalAlignment = ExcelHorizontalAlignment.Center
+                ws.Cells(1, dicingStart).Style.Font.Bold = True
+                ws.Cells(1, dicingStart).Style.Fill.PatternType = ExcelFillStyle.Solid
+                ws.Cells(1, dicingStart).Style.Fill.BackgroundColor.SetColor(Color.LightBlue)
+            End If
+
+            If firstbeviStart > 0 AndAlso firstbeviEnd >= firstbeviStart Then
+                ws.Cells(1, firstbeviStart, 1, firstbeviEnd).Merge = True
+                ws.Cells(1, firstbeviStart).Value = "Before SBE VI REJECTS"
+                ws.Cells(1, firstbeviStart).Style.HorizontalAlignment = ExcelHorizontalAlignment.Center
+                ws.Cells(1, firstbeviStart).Style.Font.Bold = True
+                ws.Cells(1, firstbeviStart).Style.Fill.PatternType = ExcelFillStyle.Solid
+                ws.Cells(1, firstbeviStart).Style.Fill.BackgroundColor.SetColor(Color.LightGreen)
+            End If
+
+            '--- Step 3: Write data rows (start at row 3) ---
+            Dim rowIndex As Integer = 3
+            For Each row As DataGridViewRow In dgv.Rows
+                If Not row.IsNewRow Then
+                    colIndex = 1
+                    For Each colName In HistoryColumns
+                        If dgv.Columns.Contains(colName) Then
+                            Dim cellValue = row.Cells(colName).Value
+
+                            ' DateTime formatting
+                            If colName.ToLower().Contains("datetime") AndAlso cellValue IsNot Nothing AndAlso Not IsDBNull(cellValue) Then
+                                Dim dt As DateTime
+                                If TypeOf cellValue Is DateTime Then
+                                    dt = CType(cellValue, DateTime)
+                                ElseIf IsNumeric(cellValue) Then
+                                    dt = DateTime.FromOADate(Convert.ToDouble(cellValue))
+                                Else
+                                    DateTime.TryParse(cellValue.ToString(), dt)
+                                End If
+                                ws.Cells(rowIndex, colIndex).Value = dt
+                                ws.Cells(rowIndex, colIndex).Style.Numberformat.Format = "MM/dd/yyyy hh:mm AM/PM"
+                            Else
+                                ws.Cells(rowIndex, colIndex).Value = cellValue
+                            End If
+                            colIndex += 1
+                        End If
+                    Next
+                    rowIndex += 1
+                End If
+            Next
+
+            ws.Cells(ws.Dimension.Address).AutoFitColumns()
+
+            Dim fileInfo As New FileInfo(filePath)
+            package.SaveAs(fileInfo)
+        End Using
     End Sub
 
 End Module

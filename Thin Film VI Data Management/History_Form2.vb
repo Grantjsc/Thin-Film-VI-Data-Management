@@ -1,10 +1,13 @@
-﻿Public Class History_Form2
+﻿Imports System.Threading
+
+Public Class History_Form2
 
     Public Go As Boolean = False
 
     Private Sub History_Form2_Load(sender As Object, e As EventArgs) Handles Me.Load
         dtpStartDate.Value = Date.Now
         dtpEndDate.Value = Date.Now
+        btnExport.Enabled = False
 
         Get_PartnumberCombi_Suggestion_History2()
 
@@ -45,6 +48,8 @@
 
             End Select
         End If
+
+        btnExport.Enabled = True
 
     End Sub
 
@@ -89,6 +94,8 @@
                         Loading_Form.Close()
 
                 End Select
+
+                btnExport.Enabled = True
 
             Else
                 MessageBox.Show("Invalid format. Expected 'Part number || Lot number'.")
@@ -246,7 +253,24 @@
         Loading_Form.Show()
     End Sub
 
-    Private Sub btmExport_Click(sender As Object, e As EventArgs) Handles btmExport.Click
+    Public ExportLocation As String
 
+    Private Sub btmExport_Click(sender As Object, e As EventArgs) Handles btnExport.Click
+        Dim year As String = Date.Now.ToString("MMM dd yyyy HH-mm")
+
+        FolderBrowserDialog1.Description = "Select download location"
+        If FolderBrowserDialog1.ShowDialog() = DialogResult.OK Then
+            ExportLocation = FolderBrowserDialog1.SelectedPath.ToString
+
+
+            ExportLocation &= "\" & year & " VI Data.xlsx"
+
+            Thread.Sleep(500)
+
+            ExportHistory(DataGridView1, ExportLocation)
+            MessageBox.Show("Export complete! File saved at: " & ExportLocation)
+        Else
+            MessageBox.Show("Export canceled. No folder selected.")
+        End If
     End Sub
 End Class
