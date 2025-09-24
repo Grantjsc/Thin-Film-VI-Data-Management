@@ -9,6 +9,14 @@ Public Class History_Form2
         dtpEndDate.Value = Date.Now
         btnExport.Enabled = False
 
+        dtpStartTime.Format = DateTimePickerFormat.Custom
+        dtpStartTime.CustomFormat = "hh:mm tt"  ' Or use "hh:mm tt" for 12-hour format
+        dtpStartTime.ShowUpDown = True       ' Hides the calendar and shows up/down buttons
+
+        dtpEndTime.Format = DateTimePickerFormat.Custom
+        dtpEndTime.CustomFormat = "hh:mm tt"  ' Or use "hh:mm tt" for 12-hour format
+        dtpEndTime.ShowUpDown = True       ' Hides the calendar and shows up/down buttons
+
         Get_PartnumberCombi_Suggestion_History2()
 
         SUM_Button = 1
@@ -251,6 +259,8 @@ Public Class History_Form2
 
     Private Sub btnReload_Click(sender As Object, e As EventArgs) Handles btnReload.Click
         Loading_Form.Show()
+        Console.WriteLine(dtpStartTime.Value.TimeOfDay)
+        Console.WriteLine(dtpEndTime.Value.TimeOfDay)
     End Sub
 
     Public ExportLocation As String

@@ -1466,11 +1466,11 @@ Module Query_Module
     Sub History2_TableDesign()
         With History_Form2
 
-            .DataGridView1.Columns("DateTime").Frozen = True
-            .DataGridView1.Columns("AssociateName").Frozen = True
-            .DataGridView1.Columns("Remarks").Frozen = True
-            .DataGridView1.Columns("Lot_Num").Frozen = True
-            .DataGridView1.Columns("Part_Num").Frozen = True
+            '.DataGridView1.Columns("DateTime").Frozen = True
+            '.DataGridView1.Columns("AssociateName").Frozen = True
+            '.DataGridView1.Columns("Remarks").Frozen = True
+            '.DataGridView1.Columns("Lot_Num").Frozen = True
+            '.DataGridView1.Columns("Part_Num").Frozen = True
             '.DataGridView1.Columns("Good").Frozen = True
             '.DataGridView1.Columns("Reject").Frozen = True
             '.DataGridView1.Columns("Total").Frozen = True
@@ -1564,9 +1564,6 @@ Module Query_Module
             command.Connection = Dbconnection
 
             command.CommandText = "SELECT 
-                                        DateTime,
-                                        AssociateName,
-                                        Remarks, 
                                         Lot_Num, 
                                         Part_Num, 
                                         Quad_Num, 
@@ -1574,6 +1571,7 @@ Module Query_Module
                                         Reject, 
                                         Total, 
                                         Yield, 
+                                        Remarks, 
                                         FORMAT(Buy_off_Sampkes_Before_Tin_Dip, 'N0') AS Buy_off_Sampkes_Before_Tin_Dip,
                                         FORMAT(Cross_Section_Sample, 'N0') AS Cross_Section_Sample,
                                         FORMAT(In_Process, 'N0') AS In_Process,
@@ -1613,14 +1611,20 @@ Module Query_Module
                                         FORMAT(Unbalanced_Terminal, 'N0') AS Unbalanced_Terminal,
                                         FORMAT(Under_Etched, 'N0') AS Under_Etched,
                                         FORMAT(Wire_Burrs, 'N0') AS Wire_Burrs,
-                                        FORMAT(Others, 'N0') AS Others
+                                        FORMAT(Others, 'N0') AS Others, 
+                                        DateTime,
+                                        AssociateName
                                    FROM VI_DataManagement_History_tb WHERE DateTime BETWEEN @StartDate AND @EndDate 
                                    ORDER BY DateTime DESC"
 
-            Dim startDate As DateTime = History_Form2.dtpStartDate.Value.Date
-            Dim endDate As DateTime = History_Form2.dtpEndDate.Value.Date.AddDays(1)
-            command.Parameters.AddWithValue("@StartDate", startDate)
-            command.Parameters.AddWithValue("@EndDate", endDate)
+            'Dim startDate As DateTime = History_Form2.dtpStartDate.Value.Date
+            'Dim endDate As DateTime = History_Form2.dtpEndDate.Value.Date.AddDays(1)
+
+            Dim startDateTime As DateTime = History_Form2.dtpStartDate.Value.Date + History_Form2.dtpStartTime.Value.TimeOfDay
+            Dim endDateTime As DateTime = History_Form2.dtpEndDate.Value.Date + History_Form2.dtpEndTime.Value.TimeOfDay
+
+            command.Parameters.AddWithValue("@StartDate", startDateTime)
+            command.Parameters.AddWithValue("@EndDate", endDateTime)
 
 
             Dim rdr As SqlDataReader = command.ExecuteReader()
@@ -1657,9 +1661,6 @@ Module Query_Module
             command.Connection = Dbconnection
 
             command.CommandText = "SELECT 
-                                        DateTime,
-                                        AssociateName,
-                                        Remarks, 
                                         Lot_Num, 
                                         Part_Num, 
                                         Quad_Num, 
@@ -1667,6 +1668,7 @@ Module Query_Module
                                         Reject, 
                                         Total, 
                                         Yield, 
+                                        Remarks, 
                                         FORMAT(Buy_off_Sampkes_Before_Tin_Dip, 'N0') AS Buy_off_Sampkes_Before_Tin_Dip,
                                         FORMAT(Cross_Section_Sample, 'N0') AS Cross_Section_Sample,
                                         FORMAT(In_Process, 'N0') AS In_Process,
@@ -1706,7 +1708,9 @@ Module Query_Module
                                         FORMAT(Unbalanced_Terminal, 'N0') AS Unbalanced_Terminal,
                                         FORMAT(Under_Etched, 'N0') AS Under_Etched,
                                         FORMAT(Wire_Burrs, 'N0') AS Wire_Burrs,
-                                        FORMAT(Others, 'N0') AS Others
+                                        FORMAT(Others, 'N0') AS Others,
+                                        DateTime,
+                                        AssociateName
                                    FROM VI_DataManagement_History_tb WHERE Part_Num = @part AND Lot_Num = @lot ORDER BY DateTime DESC"
 
             command.Parameters.AddWithValue("@part", History_PartNum)
@@ -1742,11 +1746,11 @@ Module Query_Module
     Sub History2_TableDesign_ByDate_SUM()
         With History_Form2
 
-            .DataGridView1.Columns("DateTime").Frozen = True
-            .DataGridView1.Columns("AssociateName").Frozen = True
-            .DataGridView1.Columns("Remarks").Frozen = True
-            .DataGridView1.Columns("Lot_Num").Frozen = True
-            .DataGridView1.Columns("Part_Num").Frozen = True
+            '.DataGridView1.Columns("DateTime").Frozen = True
+            '.DataGridView1.Columns("AssociateName").Frozen = True
+            '.DataGridView1.Columns("Remarks").Frozen = True
+            '.DataGridView1.Columns("Lot_Num").Frozen = True
+            '.DataGridView1.Columns("Part_Num").Frozen = True
             '.DataGridView1.Columns("Good").Frozen = True
             '.DataGridView1.Columns("Reject").Frozen = True
             '.DataGridView1.Columns("Total").Frozen = True
@@ -1838,9 +1842,6 @@ Module Query_Module
             command.Connection = Dbconnection
 
             command.CommandText = "SELECT 
-                                       DateTime,
-                                        AssociateName,
-                                        Remarks, 
                                         Lot_Num, 
                                         Part_Num, 
                                         FORMAT(SUM(Quad_Num), 'N0') AS Quad_Num,
@@ -1848,6 +1849,7 @@ Module Query_Module
                                         Reject, 
                                         Total, 
                                         Yield, 
+                                        Remarks, 
                                         FORMAT(SUM(Buy_off_Sampkes_Before_Tin_Dip), 'N0') AS Buy_off_Sampkes_Before_Tin_Dip,
                                         FORMAT(SUM(Cross_Section_Sample), 'N0') AS Cross_Section_Sample,
                                         FORMAT(SUM(In_Process), 'N0') AS In_Process,
@@ -1887,7 +1889,9 @@ Module Query_Module
                                         FORMAT(SUM(Unbalanced_Terminal), 'N0') AS Unbalanced_Terminal,
                                         FORMAT(SUM(Under_Etched), 'N0') AS Under_Etched,
                                         FORMAT(SUM(Wire_Burrs), 'N0') AS Wire_Burrs,
-                                        FORMAT(SUM(Others), 'N0') AS Others
+                                        FORMAT(SUM(Others), 'N0') AS Others,
+                                        DateTime,
+                                        AssociateName
                                 FROM VI_DataManagement_History_tb 
                                 WHERE
                                     DateTime BETWEEN @StartDate AND @EndDate 
@@ -1895,10 +1899,17 @@ Module Query_Module
                                     DateTime, AssociateName, Remarks, Lot_Num, Part_Num, Good, Reject, Total, Yield 
                                ORDER BY DateTime DESC;"
 
-            Dim startDate As DateTime = History_Form2.dtpStartDate.Value.Date
-            Dim endDate As DateTime = History_Form2.dtpEndDate.Value.Date.AddDays(1)
-            command.Parameters.AddWithValue("@StartDate", startDate)
-            command.Parameters.AddWithValue("@EndDate", endDate)
+            'Dim startDate As DateTime = History_Form2.dtpStartDate.Value.Date
+            'Dim endDate As DateTime = History_Form2.dtpEndDate.Value.Date.AddDays(1)
+
+            'Dim st As TimeSpan = History_Form2.dtpStartTime.Value.TimeOfDay
+            'Dim et As TimeSpan = History_Form2.dtpEndTime.Value.TimeOfDay
+
+            Dim startDateTime As DateTime = History_Form2.dtpStartDate.Value.Date + History_Form2.dtpStartTime.Value.TimeOfDay
+            Dim endDateTime As DateTime = History_Form2.dtpEndDate.Value.Date + History_Form2.dtpEndTime.Value.TimeOfDay
+
+            command.Parameters.AddWithValue("@StartDate", startDateTime)
+            command.Parameters.AddWithValue("@EndDate", endDateTime)
 
 
             Dim rdr As SqlDataReader = command.ExecuteReader()
@@ -1934,9 +1945,6 @@ Module Query_Module
             command.Connection = Dbconnection
 
             command.CommandText = "SELECT 
-                                        DateTime,
-                                        AssociateName,
-                                        Remarks, 
                                         Lot_Num, 
                                         Part_Num, 
                                         FORMAT(SUM(Quad_Num), 'N0') AS Quad_Num,
@@ -1944,6 +1952,7 @@ Module Query_Module
                                         Reject, 
                                         Total, 
                                         Yield, 
+                                        Remarks, 
                                         FORMAT(SUM(Buy_off_Sampkes_Before_Tin_Dip), 'N0') AS Buy_off_Sampkes_Before_Tin_Dip,
                                         FORMAT(SUM(Cross_Section_Sample), 'N0') AS Cross_Section_Sample,
                                         FORMAT(SUM(In_Process), 'N0') AS In_Process,
@@ -1983,7 +1992,9 @@ Module Query_Module
                                         FORMAT(SUM(Unbalanced_Terminal), 'N0') AS Unbalanced_Terminal,
                                         FORMAT(SUM(Under_Etched), 'N0') AS Under_Etched,
                                         FORMAT(SUM(Wire_Burrs), 'N0') AS Wire_Burrs,
-                                        FORMAT(SUM(Others), 'N0') AS Others
+                                        FORMAT(SUM(Others), 'N0') AS Others,
+                                        DateTime,
+                                        AssociateName
                                 FROM VI_DataManagement_History_tb 
                                 WHERE Part_Num = @part AND Lot_Num = @lot 
                                 GROUP BY 

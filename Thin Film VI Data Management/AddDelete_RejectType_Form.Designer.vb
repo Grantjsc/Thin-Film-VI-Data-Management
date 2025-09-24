@@ -74,7 +74,6 @@ Partial Class AddDelete_RejectType_Form
         Me.Guna2GroupBox1.ShadowDecoration.BorderRadius = 15
         Me.Guna2GroupBox1.ShadowDecoration.Color = System.Drawing.Color.White
         Me.Guna2GroupBox1.ShadowDecoration.Depth = 25
-        Me.Guna2GroupBox1.ShadowDecoration.Enabled = True
         Me.Guna2GroupBox1.ShadowDecoration.Shadow = New System.Windows.Forms.Padding(18)
         Me.Guna2GroupBox1.Size = New System.Drawing.Size(1030, 804)
         Me.Guna2GroupBox1.TabIndex = 34

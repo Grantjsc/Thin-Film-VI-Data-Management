@@ -73,6 +73,8 @@ Partial Class Main_FormD2
         '
         'Guna2CustomGradientPanel1
         '
+        Me.Guna2CustomGradientPanel1.AutoScroll = True
+        Me.Guna2CustomGradientPanel1.AutoScrollMargin = New System.Drawing.Size(0, 10)
         Me.Guna2CustomGradientPanel1.Controls.Add(Me.Guna2GroupBox1)
         Me.Guna2CustomGradientPanel1.Dock = System.Windows.Forms.DockStyle.Fill
         Me.Guna2CustomGradientPanel1.FillColor = System.Drawing.Color.FromArgb(CType(CType(126, Byte), Integer), CType(CType(242, Byte), Integer), CType(CType(157, Byte), Integer))
@@ -86,7 +88,7 @@ Partial Class Main_FormD2
         '
         'Guna2GroupBox1
         '
-        Me.Guna2GroupBox1.Anchor = System.Windows.Forms.AnchorStyles.None
+        Me.Guna2GroupBox1.Anchor = System.Windows.Forms.AnchorStyles.Top
         Me.Guna2GroupBox1.BackColor = System.Drawing.Color.Transparent
         Me.Guna2GroupBox1.BorderColor = System.Drawing.Color.Black
         Me.Guna2GroupBox1.BorderRadius = 10
@@ -116,7 +118,6 @@ Partial Class Main_FormD2
         Me.Guna2GroupBox1.ShadowDecoration.BorderRadius = 15
         Me.Guna2GroupBox1.ShadowDecoration.Color = System.Drawing.Color.White
         Me.Guna2GroupBox1.ShadowDecoration.Depth = 25
-        Me.Guna2GroupBox1.ShadowDecoration.Enabled = True
         Me.Guna2GroupBox1.ShadowDecoration.Shadow = New System.Windows.Forms.Padding(18)
         Me.Guna2GroupBox1.Size = New System.Drawing.Size(1194, 812)
         Me.Guna2GroupBox1.TabIndex = 34
@@ -436,7 +437,6 @@ Partial Class Main_FormD2
         Me.txtYield.SelectedText = ""
         Me.txtYield.ShadowDecoration.BorderRadius = 15
         Me.txtYield.ShadowDecoration.Depth = 13
-        Me.txtYield.ShadowDecoration.Enabled = True
         Me.txtYield.ShadowDecoration.Shadow = New System.Windows.Forms.Padding(0, 0, 8, 8)
         Me.txtYield.Size = New System.Drawing.Size(89, 39)
         Me.txtYield.TabIndex = 33
@@ -478,7 +478,6 @@ Partial Class Main_FormD2
         Me.txtPartNum.SelectedText = ""
         Me.txtPartNum.ShadowDecoration.BorderRadius = 15
         Me.txtPartNum.ShadowDecoration.Depth = 13
-        Me.txtPartNum.ShadowDecoration.Enabled = True
         Me.txtPartNum.ShadowDecoration.Shadow = New System.Windows.Forms.Padding(0, 0, 8, 8)
         Me.txtPartNum.Size = New System.Drawing.Size(226, 39)
         Me.txtPartNum.TabIndex = 0
@@ -506,7 +505,6 @@ Partial Class Main_FormD2
         Me.txtQtyInput.SelectedText = ""
         Me.txtQtyInput.ShadowDecoration.BorderRadius = 15
         Me.txtQtyInput.ShadowDecoration.Depth = 13
-        Me.txtQtyInput.ShadowDecoration.Enabled = True
         Me.txtQtyInput.ShadowDecoration.Shadow = New System.Windows.Forms.Padding(0, 0, 8, 8)
         Me.txtQtyInput.Size = New System.Drawing.Size(226, 39)
         Me.txtQtyInput.TabIndex = 3
@@ -549,7 +547,6 @@ Partial Class Main_FormD2
         Me.txtTtlRejects.SelectedText = ""
         Me.txtTtlRejects.ShadowDecoration.BorderRadius = 15
         Me.txtTtlRejects.ShadowDecoration.Depth = 13
-        Me.txtTtlRejects.ShadowDecoration.Enabled = True
         Me.txtTtlRejects.ShadowDecoration.Shadow = New System.Windows.Forms.Padding(0, 0, 8, 8)
         Me.txtTtlRejects.Size = New System.Drawing.Size(135, 39)
         Me.txtTtlRejects.TabIndex = 4
@@ -604,7 +601,6 @@ Partial Class Main_FormD2
         Me.txtLotNum.SelectedText = ""
         Me.txtLotNum.ShadowDecoration.BorderRadius = 15
         Me.txtLotNum.ShadowDecoration.Depth = 13
-        Me.txtLotNum.ShadowDecoration.Enabled = True
         Me.txtLotNum.ShadowDecoration.Shadow = New System.Windows.Forms.Padding(0, 0, 8, 8)
         Me.txtLotNum.Size = New System.Drawing.Size(226, 39)
         Me.txtLotNum.TabIndex = 1
@@ -633,7 +629,6 @@ Partial Class Main_FormD2
         Me.txtTtlOutput.SelectedText = ""
         Me.txtTtlOutput.ShadowDecoration.BorderRadius = 15
         Me.txtTtlOutput.ShadowDecoration.Depth = 13
-        Me.txtTtlOutput.ShadowDecoration.Enabled = True
         Me.txtTtlOutput.ShadowDecoration.Shadow = New System.Windows.Forms.Padding(0, 0, 8, 8)
         Me.txtTtlOutput.Size = New System.Drawing.Size(135, 39)
         Me.txtTtlOutput.TabIndex = 5
@@ -689,7 +684,6 @@ Partial Class Main_FormD2
         Me.txtName.SelectedText = ""
         Me.txtName.ShadowDecoration.BorderRadius = 15
         Me.txtName.ShadowDecoration.Depth = 13
-        Me.txtName.ShadowDecoration.Enabled = True
         Me.txtName.ShadowDecoration.Shadow = New System.Windows.Forms.Padding(0, 0, 8, 8)
         Me.txtName.Size = New System.Drawing.Size(226, 39)
         Me.txtName.TabIndex = 2

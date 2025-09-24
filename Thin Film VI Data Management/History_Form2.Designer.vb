@@ -37,6 +37,10 @@ Partial Class History_Form2
         Me.btnExport = New Guna.UI2.WinForms.Guna2Button()
         Me.btnReload = New System.Windows.Forms.Button()
         Me.Guna2GroupBox2 = New Guna.UI2.WinForms.Guna2GroupBox()
+        Me.Label3 = New System.Windows.Forms.Label()
+        Me.Label2 = New System.Windows.Forms.Label()
+        Me.dtpEndTime = New Guna.UI2.WinForms.Guna2DateTimePicker()
+        Me.dtpStartTime = New Guna.UI2.WinForms.Guna2DateTimePicker()
         Me.btnLoad = New Guna.UI2.WinForms.Guna2CircleButton()
         Me.dtpEndDate = New Guna.UI2.WinForms.Guna2DateTimePicker()
         Me.Label8 = New System.Windows.Forms.Label()
@@ -56,6 +60,8 @@ Partial Class History_Form2
         '
         'Guna2CustomGradientPanel1
         '
+        Me.Guna2CustomGradientPanel1.AutoScroll = True
+        Me.Guna2CustomGradientPanel1.AutoScrollMargin = New System.Drawing.Size(0, 10)
         Me.Guna2CustomGradientPanel1.Controls.Add(Me.Guna2GroupBox1)
         Me.Guna2CustomGradientPanel1.Dock = System.Windows.Forms.DockStyle.Fill
         Me.Guna2CustomGradientPanel1.FillColor = System.Drawing.Color.FromArgb(CType(CType(126, Byte), Integer), CType(CType(242, Byte), Integer), CType(CType(157, Byte), Integer))
@@ -69,7 +75,7 @@ Partial Class History_Form2
         '
         'Guna2GroupBox1
         '
-        Me.Guna2GroupBox1.Anchor = System.Windows.Forms.AnchorStyles.None
+        Me.Guna2GroupBox1.Anchor = System.Windows.Forms.AnchorStyles.Top
         Me.Guna2GroupBox1.BackColor = System.Drawing.Color.Transparent
         Me.Guna2GroupBox1.BorderColor = System.Drawing.Color.Black
         Me.Guna2GroupBox1.BorderRadius = 10
@@ -92,7 +98,6 @@ Partial Class History_Form2
         Me.Guna2GroupBox1.ShadowDecoration.BorderRadius = 15
         Me.Guna2GroupBox1.ShadowDecoration.Color = System.Drawing.Color.White
         Me.Guna2GroupBox1.ShadowDecoration.Depth = 25
-        Me.Guna2GroupBox1.ShadowDecoration.Enabled = True
         Me.Guna2GroupBox1.ShadowDecoration.Shadow = New System.Windows.Forms.Padding(18)
         Me.Guna2GroupBox1.Size = New System.Drawing.Size(1194, 812)
         Me.Guna2GroupBox1.TabIndex = 34
@@ -272,7 +277,7 @@ Partial Class History_Form2
         Me.btnReload.BackColor = System.Drawing.SystemColors.Control
         Me.btnReload.Font = New System.Drawing.Font("Segoe UI Semibold", 9.0!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.btnReload.ForeColor = System.Drawing.Color.Black
-        Me.btnReload.Location = New System.Drawing.Point(1086, 88)
+        Me.btnReload.Location = New System.Drawing.Point(1086, 39)
         Me.btnReload.Name = "btnReload"
         Me.btnReload.Size = New System.Drawing.Size(84, 22)
         Me.btnReload.TabIndex = 222
@@ -286,6 +291,10 @@ Partial Class History_Form2
         Me.Guna2GroupBox2.BorderColor = System.Drawing.Color.Black
         Me.Guna2GroupBox2.BorderRadius = 5
         Me.Guna2GroupBox2.BorderThickness = 5
+        Me.Guna2GroupBox2.Controls.Add(Me.Label3)
+        Me.Guna2GroupBox2.Controls.Add(Me.Label2)
+        Me.Guna2GroupBox2.Controls.Add(Me.dtpEndTime)
+        Me.Guna2GroupBox2.Controls.Add(Me.dtpStartTime)
         Me.Guna2GroupBox2.Controls.Add(Me.btnLoad)
         Me.Guna2GroupBox2.Controls.Add(Me.dtpEndDate)
         Me.Guna2GroupBox2.Controls.Add(Me.Label8)
@@ -295,10 +304,71 @@ Partial Class History_Form2
         Me.Guna2GroupBox2.CustomBorderThickness = New System.Windows.Forms.Padding(0)
         Me.Guna2GroupBox2.Font = New System.Drawing.Font("Segoe UI Semibold", 9.75!, CType((System.Drawing.FontStyle.Bold Or System.Drawing.FontStyle.Italic), System.Drawing.FontStyle), System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.Guna2GroupBox2.ForeColor = System.Drawing.Color.Green
-        Me.Guna2GroupBox2.Location = New System.Drawing.Point(547, 116)
+        Me.Guna2GroupBox2.Location = New System.Drawing.Point(547, 69)
         Me.Guna2GroupBox2.Name = "Guna2GroupBox2"
-        Me.Guna2GroupBox2.Size = New System.Drawing.Size(623, 89)
+        Me.Guna2GroupBox2.Size = New System.Drawing.Size(623, 136)
         Me.Guna2GroupBox2.TabIndex = 204
+        '
+        'Label3
+        '
+        Me.Label3.AutoSize = True
+        Me.Label3.BackColor = System.Drawing.Color.Transparent
+        Me.Label3.Font = New System.Drawing.Font("Segoe UI", 11.25!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.Label3.ForeColor = System.Drawing.Color.Black
+        Me.Label3.Location = New System.Drawing.Point(318, 87)
+        Me.Label3.Margin = New System.Windows.Forms.Padding(2, 0, 2, 0)
+        Me.Label3.Name = "Label3"
+        Me.Label3.Size = New System.Drawing.Size(78, 20)
+        Me.Label3.TabIndex = 212
+        Me.Label3.Text = "End Time:"
+        '
+        'Label2
+        '
+        Me.Label2.AutoSize = True
+        Me.Label2.BackColor = System.Drawing.Color.Transparent
+        Me.Label2.Font = New System.Drawing.Font("Segoe UI", 11.25!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.Label2.ForeColor = System.Drawing.Color.Black
+        Me.Label2.Location = New System.Drawing.Point(30, 87)
+        Me.Label2.Margin = New System.Windows.Forms.Padding(2, 0, 2, 0)
+        Me.Label2.Name = "Label2"
+        Me.Label2.Size = New System.Drawing.Size(86, 20)
+        Me.Label2.TabIndex = 211
+        Me.Label2.Text = "Start Time:"
+        '
+        'dtpEndTime
+        '
+        Me.dtpEndTime.BorderRadius = 10
+        Me.dtpEndTime.Checked = True
+        Me.dtpEndTime.CustomFormat = ""
+        Me.dtpEndTime.FillColor = System.Drawing.Color.FromArgb(CType(CType(15, Byte), Integer), CType(CType(104, Byte), Integer), CType(CType(169, Byte), Integer))
+        Me.dtpEndTime.Font = New System.Drawing.Font("Segoe UI", 11.25!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.dtpEndTime.ForeColor = System.Drawing.Color.White
+        Me.dtpEndTime.Format = System.Windows.Forms.DateTimePickerFormat.Time
+        Me.dtpEndTime.Location = New System.Drawing.Point(399, 79)
+        Me.dtpEndTime.MaxDate = New Date(9998, 12, 31, 0, 0, 0, 0)
+        Me.dtpEndTime.MinDate = New Date(1753, 1, 1, 0, 0, 0, 0)
+        Me.dtpEndTime.Name = "dtpEndTime"
+        Me.dtpEndTime.Size = New System.Drawing.Size(166, 36)
+        Me.dtpEndTime.TabIndex = 210
+        Me.dtpEndTime.Value = New Date(2025, 6, 26, 0, 0, 0, 0)
+        '
+        'dtpStartTime
+        '
+        Me.dtpStartTime.BorderRadius = 10
+        Me.dtpStartTime.Checked = True
+        Me.dtpStartTime.CustomFormat = ""
+        Me.dtpStartTime.FillColor = System.Drawing.Color.FromArgb(CType(CType(15, Byte), Integer), CType(CType(104, Byte), Integer), CType(CType(169, Byte), Integer))
+        Me.dtpStartTime.Font = New System.Drawing.Font("Segoe UI", 11.25!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.dtpStartTime.ForeColor = System.Drawing.Color.White
+        Me.dtpStartTime.Format = System.Windows.Forms.DateTimePickerFormat.Time
+        Me.dtpStartTime.Location = New System.Drawing.Point(120, 79)
+        Me.dtpStartTime.MaxDate = New Date(9998, 12, 31, 0, 0, 0, 0)
+        Me.dtpStartTime.MinDate = New Date(1753, 1, 1, 0, 0, 0, 0)
+        Me.dtpStartTime.Name = "dtpStartTime"
+        Me.dtpStartTime.ShowUpDown = True
+        Me.dtpStartTime.Size = New System.Drawing.Size(166, 36)
+        Me.dtpStartTime.TabIndex = 209
+        Me.dtpStartTime.Value = New Date(2025, 6, 26, 0, 0, 0, 0)
         '
         'btnLoad
         '
@@ -312,7 +382,7 @@ Partial Class History_Form2
         Me.btnLoad.ForeColor = System.Drawing.Color.White
         Me.btnLoad.Image = CType(resources.GetObject("btnLoad.Image"), System.Drawing.Image)
         Me.btnLoad.ImageSize = New System.Drawing.Size(25, 25)
-        Me.btnLoad.Location = New System.Drawing.Point(573, 36)
+        Me.btnLoad.Location = New System.Drawing.Point(573, 60)
         Me.btnLoad.Name = "btnLoad"
         Me.btnLoad.PressedColor = System.Drawing.Color.LightGray
         Me.btnLoad.ShadowDecoration.Mode = Guna.UI2.WinForms.Enums.ShadowMode.Circle
@@ -447,4 +517,8 @@ Partial Class History_Form2
     Friend WithEvents btnSUM As Guna.UI2.WinForms.Guna2Button
     Friend WithEvents Panel1 As Panel
     Friend WithEvents FolderBrowserDialog1 As FolderBrowserDialog
+    Friend WithEvents Label2 As Label
+    Friend WithEvents dtpEndTime As Guna.UI2.WinForms.Guna2DateTimePicker
+    Friend WithEvents dtpStartTime As Guna.UI2.WinForms.Guna2DateTimePicker
+    Friend WithEvents Label3 As Label
 End Class

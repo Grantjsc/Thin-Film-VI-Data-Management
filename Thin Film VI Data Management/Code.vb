@@ -105,10 +105,16 @@ Module Function_Module
             .txtTtlRejects.Clear()
             .txtTtlOutput.Clear()
             .txtYield.Clear()
+            .lblDicingRej.Text = ""
+            .lblFirstBE.Text = ""
             .DataGridView1.DataSource = Nothing
             .DataGridView1.Rows.Clear()
             .DataGridView2.DataSource = Nothing
             .DataGridView2.Rows.Clear()
+
+            .txtRemarks.Clear()
+            .txtPartNum.Focus()
+            .btnSave.Enabled = False
         End With
     End Sub
 
@@ -205,6 +211,10 @@ Module Function_Module
 
 
                 '***<REQUIRED FLOW>***
+
+                Saving_Form.Show()
+                Saving_Form.Refresh()
+
                 UpdateAll_Qty_Dicing()
                 UpdateAll_Qty_FirstBE()
 
@@ -219,6 +229,7 @@ Module Function_Module
 
                 ClearDetails()
 
+                Saving_Form.Close()
             End If
 
         End If
@@ -266,15 +277,13 @@ Module Function_Module
             Select Case SUM_Button
                 Case 1 'SUM
                     HistoryColumns = {
-                                        "DateTime",
-                                        "AssociateName",
-                                        "Remarks",
                                         "Lot_Num",
                                         "Part_Num",
                                         "Good",
                                         "Reject",
                                         "Total",
                                         "Yield",
+                                        "Remarks",
                                         "Buy_off_Sampkes_Before_Tin_Dip",
                                         "Cross_Section_Sample",
                                         "In_Process",
@@ -314,13 +323,12 @@ Module Function_Module
                                         "Unbalanced_Terminal",
                                         "Under_Etched",
                                         "Wire_Burrs",
-                                        "Others"
+                                        "Others",
+                                        "DateTime",
+                                        "AssociateName"
                                     }
                 Case 2 'Per-Quad
                     HistoryColumns = {
-                                        "DateTime",
-                                        "AssociateName",
-                                        "Remarks",
                                         "Lot_Num",
                                         "Part_Num",
                                         "Quad_Num",
@@ -328,6 +336,7 @@ Module Function_Module
                                         "Reject",
                                         "Total",
                                         "Yield",
+                                        "Remarks",
                                         "Buy_off_Sampkes_Before_Tin_Dip",
                                         "Cross_Section_Sample",
                                         "In_Process",
@@ -367,7 +376,9 @@ Module Function_Module
                                         "Unbalanced_Terminal",
                                         "Under_Etched",
                                         "Wire_Burrs",
-                                        "Others"
+                                        "Others",
+                                        "DateTime",
+                                        "AssociateName"
                                     }
             End Select
 
