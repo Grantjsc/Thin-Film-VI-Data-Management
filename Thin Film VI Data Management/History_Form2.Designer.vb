@@ -23,8 +23,9 @@ Partial Class History_Form2
     <System.Diagnostics.DebuggerStepThrough()>
     Private Sub InitializeComponent()
         Dim resources As System.ComponentModel.ComponentResourceManager = New System.ComponentModel.ComponentResourceManager(GetType(History_Form2))
-        Me.Guna2CustomGradientPanel1 = New Guna.UI2.WinForms.Guna2CustomGradientPanel()
         Me.Guna2GroupBox1 = New Guna.UI2.WinForms.Guna2GroupBox()
+        Me.Label9 = New System.Windows.Forms.Label()
+        Me.cboSearch = New Guna.UI2.WinForms.Guna2ComboBox()
         Me.Panel1 = New System.Windows.Forms.Panel()
         Me.DataGridView1 = New System.Windows.Forms.DataGridView()
         Me.Guna2CustomGradientPanel2 = New Guna.UI2.WinForms.Guna2CustomGradientPanel()
@@ -32,8 +33,8 @@ Partial Class History_Form2
         Me.btnSUM = New Guna.UI2.WinForms.Guna2Button()
         Me.btnClose = New Guna.UI2.WinForms.Guna2Button()
         Me.txtSearch = New Guna.UI2.WinForms.Guna2TextBox()
-        Me.Guna2HtmlLabel2 = New Guna.UI2.WinForms.Guna2HtmlLabel()
-        Me.PictureBox3 = New System.Windows.Forms.PictureBox()
+        Me.lblNote = New Guna.UI2.WinForms.Guna2HtmlLabel()
+        Me.PictureBox_Bulb = New System.Windows.Forms.PictureBox()
         Me.btnExport = New Guna.UI2.WinForms.Guna2Button()
         Me.btnReload = New System.Windows.Forms.Button()
         Me.Guna2GroupBox2 = New Guna.UI2.WinForms.Guna2GroupBox()
@@ -49,29 +50,13 @@ Partial Class History_Form2
         Me.Label1 = New System.Windows.Forms.Label()
         Me.lblProcessName = New System.Windows.Forms.Label()
         Me.FolderBrowserDialog1 = New System.Windows.Forms.FolderBrowserDialog()
-        Me.Guna2CustomGradientPanel1.SuspendLayout()
         Me.Guna2GroupBox1.SuspendLayout()
         Me.Panel1.SuspendLayout()
         CType(Me.DataGridView1, System.ComponentModel.ISupportInitialize).BeginInit()
         Me.Guna2CustomGradientPanel2.SuspendLayout()
-        CType(Me.PictureBox3, System.ComponentModel.ISupportInitialize).BeginInit()
+        CType(Me.PictureBox_Bulb, System.ComponentModel.ISupportInitialize).BeginInit()
         Me.Guna2GroupBox2.SuspendLayout()
         Me.SuspendLayout()
-        '
-        'Guna2CustomGradientPanel1
-        '
-        Me.Guna2CustomGradientPanel1.AutoScroll = True
-        Me.Guna2CustomGradientPanel1.AutoScrollMargin = New System.Drawing.Size(0, 10)
-        Me.Guna2CustomGradientPanel1.Controls.Add(Me.Guna2GroupBox1)
-        Me.Guna2CustomGradientPanel1.Dock = System.Windows.Forms.DockStyle.Fill
-        Me.Guna2CustomGradientPanel1.FillColor = System.Drawing.Color.FromArgb(CType(CType(126, Byte), Integer), CType(CType(242, Byte), Integer), CType(CType(157, Byte), Integer))
-        Me.Guna2CustomGradientPanel1.FillColor2 = System.Drawing.Color.FromArgb(CType(CType(15, Byte), Integer), CType(CType(104, Byte), Integer), CType(CType(169, Byte), Integer))
-        Me.Guna2CustomGradientPanel1.FillColor3 = System.Drawing.Color.FromArgb(CType(CType(126, Byte), Integer), CType(CType(242, Byte), Integer), CType(CType(157, Byte), Integer))
-        Me.Guna2CustomGradientPanel1.FillColor4 = System.Drawing.Color.FromArgb(CType(CType(15, Byte), Integer), CType(CType(104, Byte), Integer), CType(CType(169, Byte), Integer))
-        Me.Guna2CustomGradientPanel1.Location = New System.Drawing.Point(0, 0)
-        Me.Guna2CustomGradientPanel1.Name = "Guna2CustomGradientPanel1"
-        Me.Guna2CustomGradientPanel1.Size = New System.Drawing.Size(1264, 847)
-        Me.Guna2CustomGradientPanel1.TabIndex = 2
         '
         'Guna2GroupBox1
         '
@@ -80,12 +65,14 @@ Partial Class History_Form2
         Me.Guna2GroupBox1.BorderColor = System.Drawing.Color.Black
         Me.Guna2GroupBox1.BorderRadius = 10
         Me.Guna2GroupBox1.BorderThickness = 6
+        Me.Guna2GroupBox1.Controls.Add(Me.Label9)
+        Me.Guna2GroupBox1.Controls.Add(Me.cboSearch)
         Me.Guna2GroupBox1.Controls.Add(Me.Panel1)
         Me.Guna2GroupBox1.Controls.Add(Me.Guna2CustomGradientPanel2)
         Me.Guna2GroupBox1.Controls.Add(Me.btnClose)
         Me.Guna2GroupBox1.Controls.Add(Me.txtSearch)
-        Me.Guna2GroupBox1.Controls.Add(Me.Guna2HtmlLabel2)
-        Me.Guna2GroupBox1.Controls.Add(Me.PictureBox3)
+        Me.Guna2GroupBox1.Controls.Add(Me.lblNote)
+        Me.Guna2GroupBox1.Controls.Add(Me.PictureBox_Bulb)
         Me.Guna2GroupBox1.Controls.Add(Me.btnExport)
         Me.Guna2GroupBox1.Controls.Add(Me.btnReload)
         Me.Guna2GroupBox1.Controls.Add(Me.Guna2GroupBox2)
@@ -93,14 +80,51 @@ Partial Class History_Form2
         Me.Guna2GroupBox1.CustomBorderThickness = New System.Windows.Forms.Padding(0)
         Me.Guna2GroupBox1.Font = New System.Drawing.Font("Segoe UI", 9.0!)
         Me.Guna2GroupBox1.ForeColor = System.Drawing.Color.FromArgb(CType(CType(125, Byte), Integer), CType(CType(137, Byte), Integer), CType(CType(149, Byte), Integer))
-        Me.Guna2GroupBox1.Location = New System.Drawing.Point(36, 18)
+        Me.Guna2GroupBox1.Location = New System.Drawing.Point(35, 18)
         Me.Guna2GroupBox1.Name = "Guna2GroupBox1"
         Me.Guna2GroupBox1.ShadowDecoration.BorderRadius = 15
         Me.Guna2GroupBox1.ShadowDecoration.Color = System.Drawing.Color.White
         Me.Guna2GroupBox1.ShadowDecoration.Depth = 25
+        Me.Guna2GroupBox1.ShadowDecoration.Enabled = True
         Me.Guna2GroupBox1.ShadowDecoration.Shadow = New System.Windows.Forms.Padding(18)
         Me.Guna2GroupBox1.Size = New System.Drawing.Size(1194, 812)
         Me.Guna2GroupBox1.TabIndex = 34
+        '
+        'Label9
+        '
+        Me.Label9.Anchor = CType((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
+        Me.Label9.AutoSize = True
+        Me.Label9.BackColor = System.Drawing.Color.Transparent
+        Me.Label9.Font = New System.Drawing.Font("Segoe UI", 12.0!, System.Drawing.FontStyle.Bold)
+        Me.Label9.ForeColor = System.Drawing.Color.Black
+        Me.Label9.Location = New System.Drawing.Point(13, 145)
+        Me.Label9.Name = "Label9"
+        Me.Label9.Size = New System.Drawing.Size(61, 21)
+        Me.Label9.TabIndex = 235
+        Me.Label9.Text = "Search"
+        '
+        'cboSearch
+        '
+        Me.cboSearch.Anchor = CType((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
+        Me.cboSearch.BackColor = System.Drawing.Color.Transparent
+        Me.cboSearch.BorderColor = System.Drawing.Color.Black
+        Me.cboSearch.DrawMode = System.Windows.Forms.DrawMode.OwnerDrawFixed
+        Me.cboSearch.DropDownHeight = 250
+        Me.cboSearch.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList
+        Me.cboSearch.FocusedColor = System.Drawing.Color.FromArgb(CType(CType(94, Byte), Integer), CType(CType(148, Byte), Integer), CType(CType(255, Byte), Integer))
+        Me.cboSearch.FocusedState.BorderColor = System.Drawing.Color.FromArgb(CType(CType(94, Byte), Integer), CType(CType(148, Byte), Integer), CType(CType(255, Byte), Integer))
+        Me.cboSearch.Font = New System.Drawing.Font("Segoe UI", 10.0!)
+        Me.cboSearch.ForeColor = System.Drawing.Color.Black
+        Me.cboSearch.IntegralHeight = False
+        Me.cboSearch.ItemHeight = 30
+        Me.cboSearch.Items.AddRange(New Object() {"Part #", "Lot #", "Combi (PN - LN)"})
+        Me.cboSearch.Location = New System.Drawing.Point(17, 169)
+        Me.cboSearch.Name = "cboSearch"
+        Me.cboSearch.ShadowDecoration.BorderRadius = 0
+        Me.cboSearch.ShadowDecoration.Depth = 15
+        Me.cboSearch.ShadowDecoration.Shadow = New System.Windows.Forms.Padding(0, 0, 10, 10)
+        Me.cboSearch.Size = New System.Drawing.Size(166, 36)
+        Me.cboSearch.TabIndex = 234
         '
         'Panel1
         '
@@ -214,37 +238,39 @@ Partial Class History_Form2
         Me.txtSearch.HoverState.BorderColor = System.Drawing.Color.LightGray
         Me.txtSearch.IconLeft = CType(resources.GetObject("txtSearch.IconLeft"), System.Drawing.Image)
         Me.txtSearch.IconLeftOffset = New System.Drawing.Point(5, 0)
-        Me.txtSearch.Location = New System.Drawing.Point(24, 166)
+        Me.txtSearch.Location = New System.Drawing.Point(198, 166)
         Me.txtSearch.Margin = New System.Windows.Forms.Padding(3, 4, 3, 4)
         Me.txtSearch.Name = "txtSearch"
         Me.txtSearch.PlaceholderText = "Type part number here"
         Me.txtSearch.SelectedText = ""
-        Me.txtSearch.Size = New System.Drawing.Size(507, 39)
+        Me.txtSearch.Size = New System.Drawing.Size(333, 39)
         Me.txtSearch.TabIndex = 227
         Me.txtSearch.TextOffset = New System.Drawing.Point(10, 0)
         '
-        'Guna2HtmlLabel2
+        'lblNote
         '
-        Me.Guna2HtmlLabel2.BackColor = System.Drawing.Color.Transparent
-        Me.Guna2HtmlLabel2.Font = New System.Drawing.Font("Segoe UI", 9.75!, System.Drawing.FontStyle.Italic)
-        Me.Guna2HtmlLabel2.ForeColor = System.Drawing.Color.DimGray
-        Me.Guna2HtmlLabel2.Location = New System.Drawing.Point(52, 140)
-        Me.Guna2HtmlLabel2.Name = "Guna2HtmlLabel2"
-        Me.Guna2HtmlLabel2.Size = New System.Drawing.Size(472, 19)
-        Me.Guna2HtmlLabel2.TabIndex = 229
-        Me.Guna2HtmlLabel2.Text = "<b>Note:</b> (The suggestion in Search bar is combination of Part number and lot " &
+        Me.lblNote.BackColor = System.Drawing.Color.Transparent
+        Me.lblNote.Font = New System.Drawing.Font("Segoe UI", 9.75!, System.Drawing.FontStyle.Italic)
+        Me.lblNote.ForeColor = System.Drawing.Color.DimGray
+        Me.lblNote.Location = New System.Drawing.Point(59, 112)
+        Me.lblNote.Name = "lblNote"
+        Me.lblNote.Size = New System.Drawing.Size(472, 19)
+        Me.lblNote.TabIndex = 229
+        Me.lblNote.Text = "<b>Note:</b> (The suggestion in Search bar is combination of Part number and lot " &
     "number)"
+        Me.lblNote.Visible = False
         '
-        'PictureBox3
+        'PictureBox_Bulb
         '
-        Me.PictureBox3.BackColor = System.Drawing.Color.Transparent
-        Me.PictureBox3.Image = CType(resources.GetObject("PictureBox3.Image"), System.Drawing.Image)
-        Me.PictureBox3.Location = New System.Drawing.Point(17, 137)
-        Me.PictureBox3.Name = "PictureBox3"
-        Me.PictureBox3.Size = New System.Drawing.Size(29, 25)
-        Me.PictureBox3.SizeMode = System.Windows.Forms.PictureBoxSizeMode.StretchImage
-        Me.PictureBox3.TabIndex = 228
-        Me.PictureBox3.TabStop = False
+        Me.PictureBox_Bulb.BackColor = System.Drawing.Color.Transparent
+        Me.PictureBox_Bulb.Image = CType(resources.GetObject("PictureBox_Bulb.Image"), System.Drawing.Image)
+        Me.PictureBox_Bulb.Location = New System.Drawing.Point(24, 109)
+        Me.PictureBox_Bulb.Name = "PictureBox_Bulb"
+        Me.PictureBox_Bulb.Size = New System.Drawing.Size(29, 25)
+        Me.PictureBox_Bulb.SizeMode = System.Windows.Forms.PictureBoxSizeMode.StretchImage
+        Me.PictureBox_Bulb.TabIndex = 228
+        Me.PictureBox_Bulb.TabStop = False
+        Me.PictureBox_Bulb.Visible = False
         '
         'btnExport
         '
@@ -277,7 +303,7 @@ Partial Class History_Form2
         Me.btnReload.BackColor = System.Drawing.SystemColors.Control
         Me.btnReload.Font = New System.Drawing.Font("Segoe UI Semibold", 9.0!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.btnReload.ForeColor = System.Drawing.Color.Black
-        Me.btnReload.Location = New System.Drawing.Point(1086, 39)
+        Me.btnReload.Location = New System.Drawing.Point(447, 137)
         Me.btnReload.Name = "btnReload"
         Me.btnReload.Size = New System.Drawing.Size(84, 22)
         Me.btnReload.TabIndex = 222
@@ -339,7 +365,7 @@ Partial Class History_Form2
         '
         Me.dtpEndTime.BorderRadius = 10
         Me.dtpEndTime.Checked = True
-        Me.dtpEndTime.CustomFormat = ""
+        Me.dtpEndTime.CustomFormat = "hh:mm tt"
         Me.dtpEndTime.FillColor = System.Drawing.Color.FromArgb(CType(CType(15, Byte), Integer), CType(CType(104, Byte), Integer), CType(CType(169, Byte), Integer))
         Me.dtpEndTime.Font = New System.Drawing.Font("Segoe UI", 11.25!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.dtpEndTime.ForeColor = System.Drawing.Color.White
@@ -350,7 +376,7 @@ Partial Class History_Form2
         Me.dtpEndTime.Name = "dtpEndTime"
         Me.dtpEndTime.Size = New System.Drawing.Size(166, 36)
         Me.dtpEndTime.TabIndex = 210
-        Me.dtpEndTime.Value = New Date(2025, 6, 26, 0, 0, 0, 0)
+        Me.dtpEndTime.Value = New Date(2025, 9, 30, 23, 59, 0, 0)
         '
         'dtpStartTime
         '
@@ -477,25 +503,26 @@ Partial Class History_Form2
         '
         Me.AutoScaleDimensions = New System.Drawing.SizeF(6.0!, 13.0!)
         Me.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font
+        Me.AutoScroll = True
+        Me.AutoScrollMargin = New System.Drawing.Size(0, 10)
+        Me.BackColor = System.Drawing.Color.MediumSeaGreen
         Me.ClientSize = New System.Drawing.Size(1264, 847)
-        Me.Controls.Add(Me.Guna2CustomGradientPanel1)
+        Me.Controls.Add(Me.Guna2GroupBox1)
+        Me.DoubleBuffered = True
         Me.FormBorderStyle = System.Windows.Forms.FormBorderStyle.None
         Me.Name = "History_Form2"
         Me.Text = "History_Form2"
-        Me.Guna2CustomGradientPanel1.ResumeLayout(False)
         Me.Guna2GroupBox1.ResumeLayout(False)
         Me.Guna2GroupBox1.PerformLayout()
         Me.Panel1.ResumeLayout(False)
         CType(Me.DataGridView1, System.ComponentModel.ISupportInitialize).EndInit()
         Me.Guna2CustomGradientPanel2.ResumeLayout(False)
-        CType(Me.PictureBox3, System.ComponentModel.ISupportInitialize).EndInit()
+        CType(Me.PictureBox_Bulb, System.ComponentModel.ISupportInitialize).EndInit()
         Me.Guna2GroupBox2.ResumeLayout(False)
         Me.Guna2GroupBox2.PerformLayout()
         Me.ResumeLayout(False)
 
     End Sub
-
-    Friend WithEvents Guna2CustomGradientPanel1 As Guna.UI2.WinForms.Guna2CustomGradientPanel
     Friend WithEvents Guna2GroupBox1 As Guna.UI2.WinForms.Guna2GroupBox
     Friend WithEvents lblProcessName As Label
     Friend WithEvents btnExport As Guna.UI2.WinForms.Guna2Button
@@ -508,8 +535,8 @@ Partial Class History_Form2
     Friend WithEvents dtpStartDate As Guna.UI2.WinForms.Guna2DateTimePicker
     Friend WithEvents Label1 As Label
     Friend WithEvents txtSearch As Guna.UI2.WinForms.Guna2TextBox
-    Friend WithEvents Guna2HtmlLabel2 As Guna.UI2.WinForms.Guna2HtmlLabel
-    Friend WithEvents PictureBox3 As PictureBox
+    Friend WithEvents lblNote As Guna.UI2.WinForms.Guna2HtmlLabel
+    Friend WithEvents PictureBox_Bulb As PictureBox
     Friend WithEvents btnClose As Guna.UI2.WinForms.Guna2Button
     Friend WithEvents DataGridView1 As DataGridView
     Friend WithEvents Guna2CustomGradientPanel2 As Guna.UI2.WinForms.Guna2CustomGradientPanel
@@ -521,4 +548,6 @@ Partial Class History_Form2
     Friend WithEvents dtpEndTime As Guna.UI2.WinForms.Guna2DateTimePicker
     Friend WithEvents dtpStartTime As Guna.UI2.WinForms.Guna2DateTimePicker
     Friend WithEvents Label3 As Label
+    Friend WithEvents Label9 As Label
+    Friend WithEvents cboSearch As Guna.UI2.WinForms.Guna2ComboBox
 End Class

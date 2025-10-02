@@ -10,8 +10,18 @@
         ShowHistory2()
     End Sub
 
+    Public Setting_ID As Integer
+
     Private Sub AddAssociateNameToolStripMenuItem_Click(sender As Object, e As EventArgs) Handles AddAssociateNameToolStripMenuItem.Click
-        ShowAddDeleteAssociateForm()
+        Setting_ID = 1
+        'ShowAddDeleteAssociateForm()
+        PassSetting_Form.ShowDialog()
+    End Sub
+
+    Private Sub AddDeletePartNumberToolStripMenuItem_Click(sender As Object, e As EventArgs) Handles AddDeletePartNumberToolStripMenuItem.Click
+        Setting_ID = 2
+        'ShowAddDelete_PNForm()
+        PassSetting_Form.ShowDialog()
     End Sub
 
     Private Sub DicingToolStripMenuItem_Click(sender As Object, e As EventArgs) Handles DicingToolStripMenuItem.Click
@@ -24,7 +34,4 @@
         ShowAddDelete_RejectTypeForm()
     End Sub
 
-    Private Sub AddDeletePartNumberToolStripMenuItem_Click(sender As Object, e As EventArgs) Handles AddDeletePartNumberToolStripMenuItem.Click
-        ShowAddDelete_PNForm()
-    End Sub
 End Class

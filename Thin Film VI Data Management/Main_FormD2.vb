@@ -54,13 +54,26 @@
 
     Private Sub txtQtyInput_KeyUp(sender As Object, e As KeyEventArgs) Handles txtQtyInput.KeyUp
         If e.KeyCode = Keys.Enter Then
+            If String.IsNullOrEmpty(txtPartNum.Text) Then
+                MsgBox("Please enter the part number!", MsgBoxStyle.Critical)
+                txtPartNum.Focus()
 
-            'btnSave.Enabled = True
-            Load_Table1()
-            Load_Table2()
+            ElseIf String.IsNullOrEmpty(txtLotNum.Text) Then
+                MsgBox("Please enter the lot number!", MsgBoxStyle.Critical)
+                txtLotNum.Focus()
 
-            MsgBox("Please take not that press Enter key after typing the reject quamtity." & vbNewLine &
-                  "This is required to automatically compute the data.", MsgBoxStyle.Information)
+            ElseIf String.IsNullOrEmpty(txtName.Text) Then
+                MsgBox("Please enter your name!", MsgBoxStyle.Critical)
+                txtName.Focus()
+
+            Else
+                'btnSave.Enabled = True
+                Load_Table1()
+                Load_Table2()
+
+                MsgBox("Please take not that press Enter key after typing the reject quamtity." & vbNewLine &
+                      "This is required to automatically compute the data.", MsgBoxStyle.Information)
+            End If
 
         End If
     End Sub

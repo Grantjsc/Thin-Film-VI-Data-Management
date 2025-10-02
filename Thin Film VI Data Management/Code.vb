@@ -300,6 +300,7 @@ Module Function_Module
                                         "Shallow_Cut",
                                         "Slant_Cut",
                                         "Thin_Side",
+                                        "Unbalanced_Terminal",
                                         "Castellation_Seep",
                                         "Chemical_Seep",
                                         "Contamination_on_Body_and_Marking",
@@ -320,7 +321,6 @@ Module Function_Module
                                         "Rough_Plating",
                                         "Squeeze_Out",
                                         "Twin_Fuse",
-                                        "Unbalanced_Terminal",
                                         "Under_Etched",
                                         "Wire_Burrs",
                                         "Others",
@@ -353,6 +353,7 @@ Module Function_Module
                                         "Shallow_Cut",
                                         "Slant_Cut",
                                         "Thin_Side",
+                                        "Unbalanced_Terminal",
                                         "Castellation_Seep",
                                         "Chemical_Seep",
                                         "Contamination_on_Body_and_Marking",
@@ -373,7 +374,6 @@ Module Function_Module
                                         "Rough_Plating",
                                         "Squeeze_Out",
                                         "Twin_Fuse",
-                                        "Unbalanced_Terminal",
                                         "Under_Etched",
                                         "Wire_Burrs",
                                         "Others",
@@ -399,7 +399,7 @@ Module Function_Module
             '--- Step 2a: Write sub-headers (Row 1) ---
             ' find start/end indices for the grouped columns
             Dim dicingStart As Integer = Array.IndexOf(HistoryColumns, "Buy_off_Sampkes_Before_Tin_Dip") + 1
-            Dim dicingEnd As Integer = Array.IndexOf(HistoryColumns, "Thin_Side") + 1
+            Dim dicingEnd As Integer = Array.IndexOf(HistoryColumns, "Unbalanced_Terminal") + 1
             Dim firstbeviStart As Integer = Array.IndexOf(HistoryColumns, "Castellation_Seep") + 1
             Dim firstbeviEnd As Integer = Array.IndexOf(HistoryColumns, "Others") + 1
 

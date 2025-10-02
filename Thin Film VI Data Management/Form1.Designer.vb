@@ -43,34 +43,35 @@ Partial Class Form1
         'MasterPanel
         '
         Me.MasterPanel.Dock = System.Windows.Forms.DockStyle.Fill
-        Me.MasterPanel.Location = New System.Drawing.Point(0, 25)
+        Me.MasterPanel.Location = New System.Drawing.Point(0, 33)
         Me.MasterPanel.Name = "MasterPanel"
-        Me.MasterPanel.Size = New System.Drawing.Size(1264, 847)
+        Me.MasterPanel.Size = New System.Drawing.Size(1264, 839)
         Me.MasterPanel.TabIndex = 0
         '
         'MenuStrip1
         '
-        Me.MenuStrip1.BackColor = System.Drawing.Color.Transparent
+        Me.MenuStrip1.BackColor = System.Drawing.SystemColors.Control
+        Me.MenuStrip1.ImageScalingSize = New System.Drawing.Size(20, 20)
         Me.MenuStrip1.Items.AddRange(New System.Windows.Forms.ToolStripItem() {Me.MenuToolStripMenuItem})
         Me.MenuStrip1.Location = New System.Drawing.Point(0, 0)
         Me.MenuStrip1.Name = "MenuStrip1"
-        Me.MenuStrip1.Size = New System.Drawing.Size(1264, 25)
+        Me.MenuStrip1.Size = New System.Drawing.Size(1264, 33)
         Me.MenuStrip1.TabIndex = 0
         Me.MenuStrip1.Text = "MenuStrip1"
         '
         'MenuToolStripMenuItem
         '
         Me.MenuToolStripMenuItem.DropDownItems.AddRange(New System.Windows.Forms.ToolStripItem() {Me.ViewDataHistoryToolStripMenuItem, Me.SettingsToolStripMenuItem})
-        Me.MenuToolStripMenuItem.Font = New System.Drawing.Font("Segoe UI Semibold", 9.75!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.MenuToolStripMenuItem.Font = New System.Drawing.Font("Segoe UI Semibold", 11.0!, System.Drawing.FontStyle.Bold)
         Me.MenuToolStripMenuItem.Name = "MenuToolStripMenuItem"
-        Me.MenuToolStripMenuItem.Size = New System.Drawing.Size(55, 21)
+        Me.MenuToolStripMenuItem.Size = New System.Drawing.Size(76, 29)
         Me.MenuToolStripMenuItem.Text = "Menu"
         '
         'ViewDataHistoryToolStripMenuItem
         '
         Me.ViewDataHistoryToolStripMenuItem.Image = CType(resources.GetObject("ViewDataHistoryToolStripMenuItem.Image"), System.Drawing.Image)
         Me.ViewDataHistoryToolStripMenuItem.Name = "ViewDataHistoryToolStripMenuItem"
-        Me.ViewDataHistoryToolStripMenuItem.Size = New System.Drawing.Size(185, 22)
+        Me.ViewDataHistoryToolStripMenuItem.Size = New System.Drawing.Size(253, 30)
         Me.ViewDataHistoryToolStripMenuItem.Text = "View Data History"
         '
         'SettingsToolStripMenuItem
@@ -78,39 +79,39 @@ Partial Class Form1
         Me.SettingsToolStripMenuItem.DropDownItems.AddRange(New System.Windows.Forms.ToolStripItem() {Me.AddAssociateToolStripMenuItem, Me.AddAssociateNameToolStripMenuItem, Me.AddDeletePartNumberToolStripMenuItem})
         Me.SettingsToolStripMenuItem.Image = CType(resources.GetObject("SettingsToolStripMenuItem.Image"), System.Drawing.Image)
         Me.SettingsToolStripMenuItem.Name = "SettingsToolStripMenuItem"
-        Me.SettingsToolStripMenuItem.Size = New System.Drawing.Size(185, 22)
+        Me.SettingsToolStripMenuItem.Size = New System.Drawing.Size(253, 30)
         Me.SettingsToolStripMenuItem.Text = "Settings"
         '
         'AddAssociateToolStripMenuItem
         '
         Me.AddAssociateToolStripMenuItem.DropDownItems.AddRange(New System.Windows.Forms.ToolStripItem() {Me.DicingToolStripMenuItem, Me.FirstBEVIToolStripMenuItem})
         Me.AddAssociateToolStripMenuItem.Name = "AddAssociateToolStripMenuItem"
-        Me.AddAssociateToolStripMenuItem.Size = New System.Drawing.Size(241, 22)
+        Me.AddAssociateToolStripMenuItem.Size = New System.Drawing.Size(333, 30)
         Me.AddAssociateToolStripMenuItem.Text = "Add/Delete reject type"
         Me.AddAssociateToolStripMenuItem.Visible = False
         '
         'DicingToolStripMenuItem
         '
         Me.DicingToolStripMenuItem.Name = "DicingToolStripMenuItem"
-        Me.DicingToolStripMenuItem.Size = New System.Drawing.Size(138, 22)
+        Me.DicingToolStripMenuItem.Size = New System.Drawing.Size(187, 30)
         Me.DicingToolStripMenuItem.Text = "Dicing"
         '
         'FirstBEVIToolStripMenuItem
         '
         Me.FirstBEVIToolStripMenuItem.Name = "FirstBEVIToolStripMenuItem"
-        Me.FirstBEVIToolStripMenuItem.Size = New System.Drawing.Size(138, 22)
+        Me.FirstBEVIToolStripMenuItem.Size = New System.Drawing.Size(187, 30)
         Me.FirstBEVIToolStripMenuItem.Text = "First BE-VI"
         '
         'AddAssociateNameToolStripMenuItem
         '
         Me.AddAssociateNameToolStripMenuItem.Name = "AddAssociateNameToolStripMenuItem"
-        Me.AddAssociateNameToolStripMenuItem.Size = New System.Drawing.Size(241, 22)
+        Me.AddAssociateNameToolStripMenuItem.Size = New System.Drawing.Size(333, 30)
         Me.AddAssociateNameToolStripMenuItem.Text = "Add/Delete associate name"
         '
         'AddDeletePartNumberToolStripMenuItem
         '
         Me.AddDeletePartNumberToolStripMenuItem.Name = "AddDeletePartNumberToolStripMenuItem"
-        Me.AddDeletePartNumberToolStripMenuItem.Size = New System.Drawing.Size(241, 22)
+        Me.AddDeletePartNumberToolStripMenuItem.Size = New System.Drawing.Size(333, 30)
         Me.AddDeletePartNumberToolStripMenuItem.Text = "Add/Delete part number"
         '
         'Panel1
@@ -133,7 +134,7 @@ Partial Class Form1
         Me.lblfooter2.Location = New System.Drawing.Point(7, 20)
         Me.lblfooter2.Margin = New System.Windows.Forms.Padding(2, 0, 2, 0)
         Me.lblfooter2.Name = "lblfooter2"
-        Me.lblfooter2.Size = New System.Drawing.Size(166, 12)
+        Me.lblfooter2.Size = New System.Drawing.Size(223, 15)
         Me.lblfooter2.TabIndex = 119
         Me.lblfooter2.Text = "© LF Philippines - TSG 2025 (GCatapang)" & Global.Microsoft.VisualBasic.ChrW(13) & Global.Microsoft.VisualBasic.ChrW(10)
         '
@@ -146,7 +147,7 @@ Partial Class Form1
         Me.lblfooter1.Location = New System.Drawing.Point(9, 9)
         Me.lblfooter1.Margin = New System.Windows.Forms.Padding(2, 0, 2, 0)
         Me.lblfooter1.Name = "lblfooter1"
-        Me.lblfooter1.Size = New System.Drawing.Size(133, 12)
+        Me.lblfooter1.Size = New System.Drawing.Size(170, 15)
         Me.lblfooter1.TabIndex = 118
         Me.lblfooter1.Text = "LITTELFUSE PHILIPPINES INC." & Global.Microsoft.VisualBasic.ChrW(13) & Global.Microsoft.VisualBasic.ChrW(10)
         '

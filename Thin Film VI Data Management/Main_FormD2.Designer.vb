@@ -29,7 +29,6 @@ Partial Class Main_FormD2
         Dim DataGridViewCellStyle4 As System.Windows.Forms.DataGridViewCellStyle = New System.Windows.Forms.DataGridViewCellStyle()
         Dim DataGridViewCellStyle5 As System.Windows.Forms.DataGridViewCellStyle = New System.Windows.Forms.DataGridViewCellStyle()
         Dim DataGridViewCellStyle6 As System.Windows.Forms.DataGridViewCellStyle = New System.Windows.Forms.DataGridViewCellStyle()
-        Me.Guna2CustomGradientPanel1 = New Guna.UI2.WinForms.Guna2CustomGradientPanel()
         Me.Guna2GroupBox1 = New Guna.UI2.WinForms.Guna2GroupBox()
         Me.txtRemarks = New Guna.UI2.WinForms.Guna2TextBox()
         Me.Label12 = New System.Windows.Forms.Label()
@@ -62,7 +61,6 @@ Partial Class Main_FormD2
         Me.Label8 = New System.Windows.Forms.Label()
         Me.Label7 = New System.Windows.Forms.Label()
         Me.PictureBox2 = New System.Windows.Forms.PictureBox()
-        Me.Guna2CustomGradientPanel1.SuspendLayout()
         Me.Guna2GroupBox1.SuspendLayout()
         CType(Me.PictureBox1, System.ComponentModel.ISupportInitialize).BeginInit()
         CType(Me.DataGridView2, System.ComponentModel.ISupportInitialize).BeginInit()
@@ -70,21 +68,6 @@ Partial Class Main_FormD2
         Me.Guna2GroupBox2.SuspendLayout()
         CType(Me.PictureBox2, System.ComponentModel.ISupportInitialize).BeginInit()
         Me.SuspendLayout()
-        '
-        'Guna2CustomGradientPanel1
-        '
-        Me.Guna2CustomGradientPanel1.AutoScroll = True
-        Me.Guna2CustomGradientPanel1.AutoScrollMargin = New System.Drawing.Size(0, 10)
-        Me.Guna2CustomGradientPanel1.Controls.Add(Me.Guna2GroupBox1)
-        Me.Guna2CustomGradientPanel1.Dock = System.Windows.Forms.DockStyle.Fill
-        Me.Guna2CustomGradientPanel1.FillColor = System.Drawing.Color.FromArgb(CType(CType(126, Byte), Integer), CType(CType(242, Byte), Integer), CType(CType(157, Byte), Integer))
-        Me.Guna2CustomGradientPanel1.FillColor2 = System.Drawing.Color.FromArgb(CType(CType(15, Byte), Integer), CType(CType(104, Byte), Integer), CType(CType(169, Byte), Integer))
-        Me.Guna2CustomGradientPanel1.FillColor3 = System.Drawing.Color.FromArgb(CType(CType(126, Byte), Integer), CType(CType(242, Byte), Integer), CType(CType(157, Byte), Integer))
-        Me.Guna2CustomGradientPanel1.FillColor4 = System.Drawing.Color.FromArgb(CType(CType(15, Byte), Integer), CType(CType(104, Byte), Integer), CType(CType(169, Byte), Integer))
-        Me.Guna2CustomGradientPanel1.Location = New System.Drawing.Point(0, 0)
-        Me.Guna2CustomGradientPanel1.Name = "Guna2CustomGradientPanel1"
-        Me.Guna2CustomGradientPanel1.Size = New System.Drawing.Size(1264, 847)
-        Me.Guna2CustomGradientPanel1.TabIndex = 1
         '
         'Guna2GroupBox1
         '
@@ -113,11 +96,12 @@ Partial Class Main_FormD2
         Me.Guna2GroupBox1.CustomBorderThickness = New System.Windows.Forms.Padding(0)
         Me.Guna2GroupBox1.Font = New System.Drawing.Font("Segoe UI", 9.0!)
         Me.Guna2GroupBox1.ForeColor = System.Drawing.Color.FromArgb(CType(CType(125, Byte), Integer), CType(CType(137, Byte), Integer), CType(CType(149, Byte), Integer))
-        Me.Guna2GroupBox1.Location = New System.Drawing.Point(36, 18)
+        Me.Guna2GroupBox1.Location = New System.Drawing.Point(40, 19)
         Me.Guna2GroupBox1.Name = "Guna2GroupBox1"
         Me.Guna2GroupBox1.ShadowDecoration.BorderRadius = 15
         Me.Guna2GroupBox1.ShadowDecoration.Color = System.Drawing.Color.White
         Me.Guna2GroupBox1.ShadowDecoration.Depth = 25
+        Me.Guna2GroupBox1.ShadowDecoration.Enabled = True
         Me.Guna2GroupBox1.ShadowDecoration.Shadow = New System.Windows.Forms.Padding(18)
         Me.Guna2GroupBox1.Size = New System.Drawing.Size(1194, 812)
         Me.Guna2GroupBox1.TabIndex = 34
@@ -328,7 +312,7 @@ Partial Class Main_FormD2
         Me.DataGridView2.RowHeadersWidth = 51
         DataGridViewCellStyle3.ForeColor = System.Drawing.Color.Black
         Me.DataGridView2.RowsDefaultCellStyle = DataGridViewCellStyle3
-        Me.DataGridView2.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.FullRowSelect
+        Me.DataGridView2.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.CellSelect
         Me.DataGridView2.Size = New System.Drawing.Size(564, 407)
         Me.DataGridView2.TabIndex = 1
         Me.DataGridView2.TabStop = False
@@ -364,7 +348,7 @@ Partial Class Main_FormD2
         Me.DataGridView1.RowHeadersWidth = 51
         DataGridViewCellStyle6.ForeColor = System.Drawing.Color.Black
         Me.DataGridView1.RowsDefaultCellStyle = DataGridViewCellStyle6
-        Me.DataGridView1.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.FullRowSelect
+        Me.DataGridView1.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.CellSelect
         Me.DataGridView1.Size = New System.Drawing.Size(564, 407)
         Me.DataGridView1.TabIndex = 0
         Me.DataGridView1.TabStop = False
@@ -437,6 +421,7 @@ Partial Class Main_FormD2
         Me.txtYield.SelectedText = ""
         Me.txtYield.ShadowDecoration.BorderRadius = 15
         Me.txtYield.ShadowDecoration.Depth = 13
+        Me.txtYield.ShadowDecoration.Enabled = True
         Me.txtYield.ShadowDecoration.Shadow = New System.Windows.Forms.Padding(0, 0, 8, 8)
         Me.txtYield.Size = New System.Drawing.Size(89, 39)
         Me.txtYield.TabIndex = 33
@@ -478,6 +463,7 @@ Partial Class Main_FormD2
         Me.txtPartNum.SelectedText = ""
         Me.txtPartNum.ShadowDecoration.BorderRadius = 15
         Me.txtPartNum.ShadowDecoration.Depth = 13
+        Me.txtPartNum.ShadowDecoration.Enabled = True
         Me.txtPartNum.ShadowDecoration.Shadow = New System.Windows.Forms.Padding(0, 0, 8, 8)
         Me.txtPartNum.Size = New System.Drawing.Size(226, 39)
         Me.txtPartNum.TabIndex = 0
@@ -505,6 +491,7 @@ Partial Class Main_FormD2
         Me.txtQtyInput.SelectedText = ""
         Me.txtQtyInput.ShadowDecoration.BorderRadius = 15
         Me.txtQtyInput.ShadowDecoration.Depth = 13
+        Me.txtQtyInput.ShadowDecoration.Enabled = True
         Me.txtQtyInput.ShadowDecoration.Shadow = New System.Windows.Forms.Padding(0, 0, 8, 8)
         Me.txtQtyInput.Size = New System.Drawing.Size(226, 39)
         Me.txtQtyInput.TabIndex = 3
@@ -547,6 +534,7 @@ Partial Class Main_FormD2
         Me.txtTtlRejects.SelectedText = ""
         Me.txtTtlRejects.ShadowDecoration.BorderRadius = 15
         Me.txtTtlRejects.ShadowDecoration.Depth = 13
+        Me.txtTtlRejects.ShadowDecoration.Enabled = True
         Me.txtTtlRejects.ShadowDecoration.Shadow = New System.Windows.Forms.Padding(0, 0, 8, 8)
         Me.txtTtlRejects.Size = New System.Drawing.Size(135, 39)
         Me.txtTtlRejects.TabIndex = 4
@@ -601,6 +589,7 @@ Partial Class Main_FormD2
         Me.txtLotNum.SelectedText = ""
         Me.txtLotNum.ShadowDecoration.BorderRadius = 15
         Me.txtLotNum.ShadowDecoration.Depth = 13
+        Me.txtLotNum.ShadowDecoration.Enabled = True
         Me.txtLotNum.ShadowDecoration.Shadow = New System.Windows.Forms.Padding(0, 0, 8, 8)
         Me.txtLotNum.Size = New System.Drawing.Size(226, 39)
         Me.txtLotNum.TabIndex = 1
@@ -629,6 +618,7 @@ Partial Class Main_FormD2
         Me.txtTtlOutput.SelectedText = ""
         Me.txtTtlOutput.ShadowDecoration.BorderRadius = 15
         Me.txtTtlOutput.ShadowDecoration.Depth = 13
+        Me.txtTtlOutput.ShadowDecoration.Enabled = True
         Me.txtTtlOutput.ShadowDecoration.Shadow = New System.Windows.Forms.Padding(0, 0, 8, 8)
         Me.txtTtlOutput.Size = New System.Drawing.Size(135, 39)
         Me.txtTtlOutput.TabIndex = 5
@@ -684,6 +674,7 @@ Partial Class Main_FormD2
         Me.txtName.SelectedText = ""
         Me.txtName.ShadowDecoration.BorderRadius = 15
         Me.txtName.ShadowDecoration.Depth = 13
+        Me.txtName.ShadowDecoration.Enabled = True
         Me.txtName.ShadowDecoration.Shadow = New System.Windows.Forms.Padding(0, 0, 8, 8)
         Me.txtName.Size = New System.Drawing.Size(226, 39)
         Me.txtName.TabIndex = 2
@@ -743,13 +734,16 @@ Partial Class Main_FormD2
         '
         Me.AutoScaleDimensions = New System.Drawing.SizeF(6.0!, 13.0!)
         Me.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font
+        Me.AutoScroll = True
+        Me.AutoScrollMargin = New System.Drawing.Size(0, 10)
+        Me.BackColor = System.Drawing.Color.MediumSeaGreen
         Me.ClientSize = New System.Drawing.Size(1264, 847)
-        Me.Controls.Add(Me.Guna2CustomGradientPanel1)
+        Me.Controls.Add(Me.Guna2GroupBox1)
+        Me.DoubleBuffered = True
         Me.FormBorderStyle = System.Windows.Forms.FormBorderStyle.None
         Me.Icon = CType(resources.GetObject("$this.Icon"), System.Drawing.Icon)
         Me.Name = "Main_FormD2"
         Me.Text = "Main_FormD2"
-        Me.Guna2CustomGradientPanel1.ResumeLayout(False)
         Me.Guna2GroupBox1.ResumeLayout(False)
         Me.Guna2GroupBox1.PerformLayout()
         CType(Me.PictureBox1, System.ComponentModel.ISupportInitialize).EndInit()
@@ -761,7 +755,6 @@ Partial Class Main_FormD2
         Me.ResumeLayout(False)
 
     End Sub
-    Friend WithEvents Guna2CustomGradientPanel1 As Guna.UI2.WinForms.Guna2CustomGradientPanel
     Friend WithEvents Label8 As Label
     Friend WithEvents Label7 As Label
     Friend WithEvents Label4 As Label
