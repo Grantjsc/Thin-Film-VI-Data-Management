@@ -2903,4 +2903,403 @@ Module Query_Module
         ConClose()
     End Sub
 
+
+    '========================< FOR EditLot_Form >==========================
+
+    Sub EditForm_TableDesign()
+        With EditLot_Form
+
+
+            '.DataGridView1.Columns("DateTime").Visible = False
+            '.DataGridView1.Columns("AssociateName").Visible = False
+            .DataGridView1.Columns("DateTime").HeaderText = "Date and Time"
+            .DataGridView1.Columns("Lot_Num").HeaderText = "Lot number"
+            .DataGridView1.Columns("Part_Num").HeaderText = "Part number"
+            .DataGridView1.Columns("AssociateName").HeaderText = "Associate Name"
+
+            '.DataGridView1.Columns("RejectType").AutoSizeMode = DataGridViewAutoSizeColumnMode.AllCells
+            '.DataGridView1.Columns("RejectType").DefaultCellStyle.Font = New Font(History_Form.DataGridView2.Font, FontStyle.Bold)
+
+            '.DataGridView1.AutoSizeRowsMode = DataGridViewAutoSizeRowsMode.AllCells
+            '.DataGridView1.AutoSizeColumnsMode = DataGridViewAutoSizeColumnMode.AllCells
+
+            ' Style alternating row colors
+            .DataGridView1.AlternatingRowsDefaultCellStyle.BackColor = Color.FromArgb(223, 228, 234)
+            '.DataGridView1.DefaultCellStyle.SelectionBackColor = Color.FromArgb(9, 132, 227)
+            '.DataGridView1.DefaultCellStyle.SelectionForeColor = Color.White
+            .DataGridView1.EnableHeadersVisualStyles = False
+            '.DataGridView1.ColumnHeadersDefaultCellStyle.BackColor = Color.FromArgb(15, 104, 169)
+            .DataGridView1.ColumnHeadersDefaultCellStyle.BackColor = Color.MediumSeaGreen
+            .DataGridView1.ColumnHeadersDefaultCellStyle.ForeColor = Color.White
+
+            For Each col As DataGridViewColumn In EditLot_Form.DataGridView1.Columns
+                col.SortMode = DataGridViewColumnSortMode.NotSortable
+            Next
+
+        End With
+    End Sub
+
+    Sub EditForm_Data_WithLimit(ColumnName As String)
+        Dim command As New SqlCommand("", Dbconnection)
+        Dim table As New DataTable
+
+        ' Open SQL connection
+        ConOpen()
+
+        If Dbconnection.State = ConnectionState.Open Then
+            command.Connection = Dbconnection
+
+            command.CommandText = "SELECT TOP 20 
+                                        DateTime,
+                                        Lot_Num, 
+                                        Part_Num, 
+                                        AssociateName 
+                                FROM VI_DataManagement_History_tb 
+                                WHERE
+                                    " & ColumnName & " LIKE @Categ_srch
+                                GROUP BY 
+                                    DateTime, Lot_Num, Part_Num, AssociateName 
+                               ORDER BY DateTime DESC;"
+
+            Dim Categ_search As String = EditLot_Form.txtSearch.Text
+
+            command.Parameters.AddWithValue("@Categ_srch", Categ_search)
+
+
+            Dim rdr As SqlDataReader = command.ExecuteReader()
+            table.Load(rdr)
+
+            ' Bind data to DataGridView
+            EditLot_Form.DataGridView1.DataSource = table
+
+            ' Prevent adding duplicate Edit column
+            If EditLot_Form.DataGridView1.Columns("DeleteButton") Is Nothing Then
+                Dim deleteColumn As New DataGridViewButtonColumn()
+                deleteColumn.Name = "DeleteButton"
+                deleteColumn.HeaderText = "Delete"
+                deleteColumn.Text = "Delete"
+                deleteColumn.UseColumnTextForButtonValue = True
+                EditLot_Form.DataGridView1.Columns.Add(deleteColumn)
+            End If
+
+            ' Format DataGridView
+            For Each column As DataGridViewColumn In EditLot_Form.DataGridView1.Columns
+                column.HeaderCell.Style.Font = New Font("MS Reference Sans Serif", 11, FontStyle.Bold)
+                column.HeaderCell.Style.Alignment = DataGridViewContentAlignment.MiddleCenter
+                column.DefaultCellStyle.Alignment = DataGridViewContentAlignment.MiddleCenter
+                column.DefaultCellStyle.Font = New Font("MS Reference Sans Serif", 10)
+            Next
+
+            EditForm_TableDesign()
+
+        End If
+
+        ' Close connection
+        ConClose()
+    End Sub
+
+    Sub EditForm_Data_NoLimit(ColumnName As String)
+        Dim command As New SqlCommand("", Dbconnection)
+        Dim table As New DataTable
+
+        ' Open SQL connection
+        ConOpen()
+
+        If Dbconnection.State = ConnectionState.Open Then
+            command.Connection = Dbconnection
+
+            command.CommandText = "SELECT 
+                                        DateTime,
+                                        Lot_Num, 
+                                        Part_Num, 
+                                        AssociateName 
+                                FROM VI_DataManagement_History_tb 
+                                WHERE
+                                    " & ColumnName & " LIKE @Categ_srch
+                                GROUP BY 
+                                    DateTime, Lot_Num, Part_Num, AssociateName 
+                               ORDER BY DateTime DESC;"
+
+            Dim Categ_search As String = EditLot_Form.txtSearch.Text
+
+            command.Parameters.AddWithValue("@Categ_srch", Categ_search)
+
+
+            Dim rdr As SqlDataReader = command.ExecuteReader()
+            table.Load(rdr)
+
+            ' Bind data to DataGridView
+            EditLot_Form.DataGridView1.DataSource = table
+
+            ' Prevent adding duplicate Edit column
+            If EditLot_Form.DataGridView1.Columns("DeleteButton") Is Nothing Then
+                Dim deleteColumn As New DataGridViewButtonColumn()
+                deleteColumn.Name = "DeleteButton"
+                deleteColumn.HeaderText = "Delete"
+                deleteColumn.Text = "Delete"
+                deleteColumn.UseColumnTextForButtonValue = True
+                EditLot_Form.DataGridView1.Columns.Add(deleteColumn)
+            End If
+
+            ' Format DataGridView
+            For Each column As DataGridViewColumn In EditLot_Form.DataGridView1.Columns
+                column.HeaderCell.Style.Font = New Font("MS Reference Sans Serif", 11, FontStyle.Bold)
+                column.HeaderCell.Style.Alignment = DataGridViewContentAlignment.MiddleCenter
+                column.DefaultCellStyle.Alignment = DataGridViewContentAlignment.MiddleCenter
+                column.DefaultCellStyle.Font = New Font("MS Reference Sans Serif", 10)
+            Next
+
+            EditForm_TableDesign()
+
+        End If
+
+        ' Close connection
+        ConClose()
+    End Sub
+
+    Sub Get_PartnumberCombi_Suggestion_EditForm()
+
+        Try
+            Dim MyData As String
+            Dim cmd As New SqlCommand
+            Dim adap As New SqlDataAdapter
+            Dim Data As New DataSet
+
+            ConOpen()
+
+            MyData = "SELECT Part_Num, Lot_Num FROM VI_DataManagement_History_tb ORDER BY DateTime DESC"
+            cmd.Connection = Dbconnection
+            cmd.CommandText = MyData
+            adap.SelectCommand = cmd
+
+            adap.Fill(Data)
+
+            Dim column As New AutoCompleteStringCollection
+
+            For i As Integer = 0 To Data.Tables(0).Rows.Count - 1
+                Dim fullName As String = Data.Tables(0).Rows(i)("Part_Num").ToString() & " || " & Data.Tables(0).Rows(i)("Lot_Num").ToString()
+                column.Add(fullName)
+
+            Next
+
+            EditLot_Form.txtSearch.AutoCompleteSource = AutoCompleteSource.CustomSource
+            EditLot_Form.txtSearch.AutoCompleteCustomSource = column
+            EditLot_Form.txtSearch.AutoCompleteMode = AutoCompleteMode.Suggest
+
+        Catch ex As Exception
+            MsgBox(ex.Message, vbCritical)
+        Finally
+            ConClose()
+        End Try
+    End Sub
+
+    Sub Get_Partnumber_Suggestion_EditForm()
+
+        Try
+            Dim MyData As String
+            Dim cmd As New SqlCommand
+            Dim adap As New SqlDataAdapter
+            Dim Data As New DataSet
+
+            ConOpen()
+
+            MyData = "SELECT Part_Num FROM VI_DataManagement_History_tb ORDER BY DateTime DESC"
+            cmd.Connection = Dbconnection
+            cmd.CommandText = MyData
+            adap.SelectCommand = cmd
+
+            adap.Fill(Data)
+
+            Dim column As New AutoCompleteStringCollection
+
+            For i As Integer = 0 To Data.Tables(0).Rows.Count - 1
+                Dim fullName As String = Data.Tables(0).Rows(i)("Part_Num").ToString()
+                column.Add(fullName)
+
+            Next
+
+            EditLot_Form.txtSearch.AutoCompleteSource = AutoCompleteSource.CustomSource
+            EditLot_Form.txtSearch.AutoCompleteCustomSource = column
+            EditLot_Form.txtSearch.AutoCompleteMode = AutoCompleteMode.Suggest
+
+        Catch ex As Exception
+            MsgBox(ex.Message, vbCritical)
+        Finally
+            ConClose()
+        End Try
+    End Sub
+
+    Sub Get_LotNumber_Suggestion_EditForm()
+
+        Try
+            Dim MyData As String
+            Dim cmd As New SqlCommand
+            Dim adap As New SqlDataAdapter
+            Dim Data As New DataSet
+
+            ConOpen()
+
+            MyData = "SELECT Lot_Num FROM VI_DataManagement_History_tb ORDER BY DateTime DESC"
+            cmd.Connection = Dbconnection
+            cmd.CommandText = MyData
+            adap.SelectCommand = cmd
+
+            adap.Fill(Data)
+
+            Dim column As New AutoCompleteStringCollection
+
+            For i As Integer = 0 To Data.Tables(0).Rows.Count - 1
+                Dim fullName As String = Data.Tables(0).Rows(i)("Lot_Num").ToString()
+                column.Add(fullName)
+
+            Next
+
+            EditLot_Form.txtSearch.AutoCompleteSource = AutoCompleteSource.CustomSource
+            EditLot_Form.txtSearch.AutoCompleteCustomSource = column
+            EditLot_Form.txtSearch.AutoCompleteMode = AutoCompleteMode.Suggest
+
+        Catch ex As Exception
+            MsgBox(ex.Message, vbCritical)
+        Finally
+            ConClose()
+        End Try
+    End Sub
+
+    Public EditRef_Date As String
+    Public EditRef_Name As String
+    Public EditRef_PN As String
+    Public EditRef_LN As String
+    Sub Get_Edit_Ref()
+        Try
+            If EditLot_Form.DataGridView1.SelectedCells.Count > 0 Then
+                Dim selectedRowIndex As Integer = EditLot_Form.DataGridView1.SelectedCells(0).RowIndex
+
+                If selectedRowIndex >= 0 Then
+                    Dim selectedRow As DataGridViewRow = EditLot_Form.DataGridView1.Rows(selectedRowIndex)
+
+                    Dim dt As DateTime = Convert.ToDateTime(selectedRow.Cells("DateTime").Value)
+                    Dim name As String = selectedRow.Cells("AssociateName").Value?.ToString()
+                    Dim lot As String = selectedRow.Cells("Lot_Num").Value?.ToString()
+
+                    If name IsNot Nothing AndAlso lot IsNot Nothing Then
+                        Using command As New SqlCommand(), adap As New SqlDataAdapter()
+                            Dim data As New DataTable
+                            ConOpen()
+
+                            command.Connection = Dbconnection
+                            command.CommandText = "SELECT * FROM VI_DataManagement_History_tb 
+                                               WHERE [DateTime] = @dt 
+                                               AND AssociateName = @name 
+                                               AND Lot_Num = @lot"
+
+                            command.Parameters.Add("@dt", SqlDbType.DateTime).Value = dt
+                            command.Parameters.Add("@name", SqlDbType.NVarChar, 100).Value = name
+                            command.Parameters.Add("@lot", SqlDbType.NVarChar, 100).Value = lot
+
+                            adap.SelectCommand = command
+                            adap.Fill(data)
+
+                            If data.Rows.Count > 0 Then
+                                EditRef_Date = CDate(data.Rows(0).Item("DateTime"))
+                                EditRef_Name = data.Rows(0).Item("AssociateName").ToString()
+                                EditRef_PN = data.Rows(0).Item("Part_Num").ToString()
+                                EditRef_LN = data.Rows(0).Item("Lot_Num").ToString()
+
+                                Console.WriteLine($"Date: {EditRef_Date}{vbNewLine}Name: {EditRef_Name}{vbNewLine}Lot: {EditRef_LN}{vbNewLine}PN: {EditRef_PN}")
+
+                                EditData_Form.txtPN.Text = EditRef_PN
+                                EditData_Form.txtLN.Text = EditRef_LN
+                            End If
+                        End Using
+                    End If
+                End If
+            End If
+        Catch ex As Exception
+            MessageBox.Show("An error occurred: " & ex.Message, "Error", MessageBoxButtons.OK, MessageBoxIcon.Error)
+        Finally
+            ConClose()
+        End Try
+    End Sub
+
+    Sub Update_LotNumber()
+        Try
+
+            Dim Newlot As String = EditData_Form.txtNewLot.Text
+
+            Dim query As String = "UPDATE VI_DataManagement_History_tb SET Lot_Num = @New 
+                                    WHERE DateTime = @dt AND AssociateName = @name AND Part_Num = @pn"
+
+            Using command As New SqlCommand(query, Dbconnection)
+
+                command.Parameters.AddWithValue("@New", Newlot)
+                command.Parameters.AddWithValue("@dt", EditRef_Date)
+                command.Parameters.AddWithValue("@name", EditRef_Name)
+                command.Parameters.AddWithValue("@pn", EditRef_PN)
+
+                ConOpen()
+                command.ExecuteNonQuery()
+            End Using
+
+            ConClose()
+
+            EditData_Form.txtNewLot.Clear()
+
+            EditData_Form.Close()
+
+            With EditLot_Form
+                .txtSearch.Clear()
+
+                .DataGridView1.DataSource = Nothing
+                .DataGridView1.Rows.Clear()
+
+                .cboSearch.Text = Nothing
+            End With
+
+        Catch ex As Exception
+            MsgBox("Error: " & ex.Message, vbCritical)
+        End Try
+    End Sub
+
+    Public Delete_Ref_Date As Date
+    Public Delete_Ref_Name As String
+    Public Delete_Ref_PN As String
+    Public Delete_Ref_LN As String
+
+    Sub Delete_LotData()
+        Try
+            Dim query As String = "DELETE FROM VI_DataManagement_History_tb WHERE DateTime LIKE @Ref_Date AND AssociateName LIKE @Ref_Name AND 
+                                   Part_Num LIKE @Ref_PN AND Lot_Num LIKE @Ref_LN"
+
+            Using command As New SqlCommand(query, Dbconnection)
+
+                ' New parameters
+                command.Parameters.Add("@Ref_Date", SqlDbType.DateTime).Value = Delete_Ref_Date
+                command.Parameters.Add("@Ref_Name", SqlDbType.NVarChar).Value = Delete_Ref_Name
+                command.Parameters.Add("@Ref_PN", SqlDbType.NVarChar).Value = Delete_Ref_PN
+                command.Parameters.Add("@Ref_LN", SqlDbType.NVarChar).Value = Delete_Ref_LN
+
+                ConOpen()
+                command.ExecuteNonQuery()
+            End Using
+
+            MsgBox("The lot data has been deleted successfully.", MsgBoxStyle.Information)
+
+            With EditLot_Form
+                .txtSearch.Clear()
+
+                .DataGridView1.DataSource = Nothing
+                .DataGridView1.Rows.Clear()
+                .DataGridView1.Columns.Clear()
+
+                .cboSearch.Text = Nothing
+            End With
+
+        Catch ex As Exception
+            MsgBox("Error: " & ex.Message, vbCritical)
+
+        Finally
+            ConClose()
+        End Try
+    End Sub
+
 End Module

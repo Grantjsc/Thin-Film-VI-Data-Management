@@ -24,6 +24,12 @@
         PassSetting_Form.ShowDialog()
     End Sub
 
+    Private Sub EditLotNumberToolStripMenuItem_Click(sender As Object, e As EventArgs) Handles EditLotNumberToolStripMenuItem.Click
+        Setting_ID = 3
+        'ShowAddDelete_PNForm()
+        PassSetting_Form.ShowDialog()
+    End Sub
+
     Private Sub DicingToolStripMenuItem_Click(sender As Object, e As EventArgs) Handles DicingToolStripMenuItem.Click
         RejectType_For_FormLoad = 1 ' Dicing
         ShowAddDelete_RejectTypeForm()

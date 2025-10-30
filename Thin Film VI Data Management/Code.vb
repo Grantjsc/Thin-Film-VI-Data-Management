@@ -64,6 +64,16 @@ Module Function_Module
         End With
     End Sub
 
+    Sub ShowEditLot_Form()
+        With EditLot_Form
+            .TopLevel = False
+            Form1.MasterPanel.Controls.Add(EditLot_Form)
+            .WindowState = FormWindowState.Maximized
+            .BringToFront()
+            .Show()
+        End With
+    End Sub
+
     '======================< Main_Form Code >======================
 
     Sub Show_MainForm()

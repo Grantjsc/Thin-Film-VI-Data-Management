@@ -71,8 +71,8 @@
                 Load_Table1()
                 Load_Table2()
 
-                MsgBox("Please take not that press Enter key after typing the reject quamtity." & vbNewLine &
-                      "This is required to automatically compute the data.", MsgBoxStyle.Information)
+                'MsgBox("Please take not that press Enter key after typing the reject quantity." & vbNewLine &
+                '      "This is required to automatically compute the data.", MsgBoxStyle.Information)
             End If
 
         End If

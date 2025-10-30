@@ -8,6 +8,9 @@
                 Case 2
                     ShowAddDelete_PNForm()
                     Me.Close()
+                Case 3
+                    ShowEditLot_Form()
+                    Me.Close()
             End Select
 
         Else
@@ -26,6 +29,9 @@
                         Me.Close()
                     Case 2
                         ShowAddDelete_PNForm()
+                        Me.Close()
+                    Case 3
+                        ShowEditLot_Form()
                         Me.Close()
                 End Select
 
